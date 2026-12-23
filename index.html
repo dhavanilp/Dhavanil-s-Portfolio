@@ -828,26 +828,34 @@
                     </div>
                 </div>
 
-                <!-- Right Column: Message Form (opens the visitor's email app) -->
+                <!-- Right Column: Message Form (sent through Formspree) -->
                 <div class="lg:col-span-7">
-                    <form onsubmit="handleFormSubmit(event)" class="p-6 sm:p-8 rounded-2xl bg-white dark:bg-slateCard/70 border border-slate-200 dark:border-slate-800 space-y-5">
-                        <div>
+                    <form id="contact-form" action="https://formspree.io/f/mljnozzj" method="POST" onsubmit="handleFormSubmit(event)" class="p-6 sm:p-8 rounded-2xl bg-white dark:bg-slateCard/70 border border-slate-200 dark:border-slate-800 space-y-5">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                             <div>
                                 <label for="name" class="block text-xs font-mono uppercase text-slate-500 dark:text-slate-400 mb-1.5">Name</label>
-                                <input type="text" id="name" required placeholder="Jane Doe" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 text-sm focus:outline-none focus:border-cyan-500 transition-colors">
+                                <input type="text" id="name" name="name" autocomplete="name" required placeholder="Jane Doe" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 text-sm focus:outline-none focus:border-cyan-500 transition-colors">
+                            </div>
+                            <div>
+                                <label for="email" class="block text-xs font-mono uppercase text-slate-500 dark:text-slate-400 mb-1.5">Email</label>
+                                <input type="email" id="email" name="email" autocomplete="email" required placeholder="jane@company.com" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 text-sm focus:outline-none focus:border-cyan-500 transition-colors">
                             </div>
                         </div>
 
                         <div>
                             <label for="message" class="block text-xs font-mono uppercase text-slate-500 dark:text-slate-400 mb-1.5">Message</label>
-                            <textarea id="message" rows="4" required placeholder="Hi Dhavanil, let's connect regarding..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 text-sm focus:outline-none focus:border-cyan-500 transition-colors"></textarea>
+                            <textarea id="message" name="message" rows="4" required placeholder="Hi Dhavanil, let's connect regarding..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 text-sm focus:outline-none focus:border-cyan-500 transition-colors"></textarea>
                         </div>
 
-                        <button type="submit" class="btn-glow btn-glow-solid w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl font-medium text-sm bg-cyan-500 hover:bg-cyan-400 text-slate-950 shadow-lg shadow-cyan-500/20">
+                        <!-- Hidden spam trap: people leave it empty -->
+                        <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
+                        <input type="hidden" name="_subject" value="New message from your portfolio">
+
+                        <button type="submit" id="form-submit" class="disabled:opacity-60 btn-glow btn-glow-solid w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl font-medium text-sm bg-cyan-500 hover:bg-cyan-400 text-slate-950 shadow-lg shadow-cyan-500/20">
                             <i data-lucide="send" class="w-4 h-4"></i>
-                            <span>Write Email</span>
+                            <span id="form-submit-label">Send Message</span>
                         </button>
-                        <p class="text-xs text-slate-500 dark:text-slate-400">This opens your email app with the message filled in. You press send there.</p>
+                        <p id="form-status" role="status" class="text-sm text-slate-600 dark:text-slate-300"></p>
                     </form>
                 </div>
 
@@ -1106,12 +1114,31 @@
             }, 2000);
         }
 
-        // 7. Contact Form: opens a pre-filled email
-        function handleFormSubmit(e) {
+        // 7. Contact Form: sends through Formspree without leaving the page
+        async function handleFormSubmit(e) {
             e.preventDefault();
-const name = document.getElementById('name').value;
-            const message = document.getElementById('message').value;
-            window.location.href = 'mailto:dhavanil@ualberta.ca?subject=' + encodeURIComponent('Portfolio message from ' + name) + '&body=' + encodeURIComponent(message + '\n\n' + name);
+            const form = e.target;
+            const button = document.getElementById('form-submit');
+            const label = document.getElementById('form-submit-label');
+            const status = document.getElementById('form-status');
+            button.disabled = true;
+            label.innerText = 'Sending...';
+            status.innerText = '';
+            try {
+                const response = await fetch(form.action, {
+                    method: 'POST',
+                    body: new FormData(form),
+                    headers: { Accept: 'application/json' }
+                });
+                if (!response.ok) throw new Error('Formspree returned ' + response.status);
+                form.reset();
+                status.innerText = 'Thanks! Your message was sent.';
+            } catch (error) {
+                status.innerText = "Your message didn't send. Please email dhavanil@ualberta.ca instead.";
+            } finally {
+                button.disabled = false;
+                label.innerText = 'Send Message';
+            }
         }
 
         // 8. Custom Toast Helper
