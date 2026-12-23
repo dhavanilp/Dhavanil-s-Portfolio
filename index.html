@@ -3,15 +3,19 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dhavanil Patel | ECE & Embedded Systems Portfolio</title>
+    <title>Dhavanil Patel | Computer Engineering &amp; Hardware Portfolio</title>
+    <meta name="description" content="Dhavanil Patel, Computer Engineering co-op student at the University of Alberta. PCB design, digital IC design, RISC-V in VHDL, and analog circuits.">
+    <meta property="og:title" content="Dhavanil Patel | Hardware Portfolio">
+    <meta property="og:description" content="PCB design, digital IC design, RISC-V in VHDL, and analog circuits.">
+    <meta property="og:type" content="website">
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: Inter & JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-    <!-- Lucide Icons -->
-    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Lucide Icons (pinned: v1+ removed the GitHub and LinkedIn icons) -->
+    <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
 
     <script>
         tailwind.config = {
@@ -55,9 +59,16 @@
             pointer-events: none;
         }
 
-        /* Skeleton Dashed Placeholder Indicator */
-        .skeleton-slot {
-            border-style: dashed;
+        /* Sticky header offset for in-page links */
+        section[id] { scroll-margin-top: 4.5rem; }
+
+        /* Project detail dialogs */
+        dialog.project-dialog { margin: auto; width: min(60rem, calc(100vw - 1.5rem)); max-height: 88vh; }
+        dialog.project-dialog::backdrop { background: rgba(2, 6, 23, 0.75); }
+
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            *, *::before, *::after { animation: none !important; transition: none !important; }
         }
 
         /* Interactive Pop/Lift & Cursor-Tracking Glow Effect */
@@ -157,19 +168,6 @@
     <div class="fixed top-[-10%] left-[-10%] w-96 h-96 rounded-full bg-cyan-500 glow-blob z-0"></div>
     <div class="fixed bottom-[-10%] right-[-10%] w-96 h-96 rounded-full bg-emerald-500 glow-blob z-0"></div>
 
-    <!-- Skeleton Mode Banner (Dismissible helper bar) -->
-    <div id="skeleton-banner" class="relative z-50 bg-cyan-950/90 border-b border-cyan-500/30 text-cyan-200 px-4 py-2 text-xs font-mono">
-        <div class="max-w-6xl mx-auto flex items-center justify-between gap-4">
-            <div class="flex items-center gap-2">
-                <span class="inline-block w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
-                <span><strong>SKELETON LAYOUT v1.0:</strong> Structural portfolio template for Dhavanil Patel. All cards & slots are modular placeholders ready for real data.</span>
-            </div>
-            <button onclick="document.getElementById('skeleton-banner').style.display='none'" class="text-cyan-400 hover:text-white p-1 rounded" title="Dismiss notice">
-                <i data-lucide="x" class="w-4 h-4"></i>
-            </button>
-        </div>
-    </div>
-
     <!-- 1. STICKY MINIMALIST NAVBAR -->
     <header class="sticky top-0 z-40 backdrop-blur-md bg-white/80 dark:bg-obsidian/80 border-b border-slate-200/80 dark:border-slate-800/80 transition-colors">
         <nav class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
@@ -182,7 +180,7 @@
                 </div>
                 <div class="flex flex-col">
                     <span class="font-bold text-sm tracking-tight text-slate-900 dark:text-white">Dhavanil Patel</span>
-                    <span class="text-[10px] font-mono text-slate-500 dark:text-slate-400">ECE // Embedded & SW</span>
+                    <span class="text-[10px] font-mono text-slate-500 dark:text-slate-400">Computer Engineering // Hardware</span>
                 </div>
             </a>
 
@@ -201,10 +199,10 @@
                     <i data-lucide="sun" class="w-4 h-4 hidden dark:block"></i>
                     <i data-lucide="moon" class="w-4 h-4 block dark:hidden"></i>
                 </button>
-                <button onclick="showToast('Resume PDF slot — link your resume file here later!')" class="btn-glow inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-mono font-medium bg-slate-900 text-white dark:bg-cyan-500/10 dark:text-cyan-300 border border-slate-900 dark:border-cyan-500/30 hover:bg-slate-800 dark:hover:bg-cyan-500/20">
+                <a href="mailto:dhavanil@ualberta.ca?subject=Resume%20request" class="btn-glow inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-mono font-medium bg-slate-900 text-white dark:bg-cyan-500/10 dark:text-cyan-300 border border-slate-900 dark:border-cyan-500/30 hover:bg-slate-800 dark:hover:bg-cyan-500/20">
                     <i data-lucide="file-text" class="w-3.5 h-3.5"></i>
-                    <span>Resume.pdf</span>
-                </button>
+                    <span>Request Resume</span>
+                </a>
             </div>
 
             <!-- Mobile Menu Button -->
@@ -227,10 +225,10 @@
             <a href="#projects" class="btn-glow btn-glow-subtle mobile-link block px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 font-mono text-xs"><span>04. Projects</span></a>
             <a href="#contact" class="btn-glow btn-glow-subtle mobile-link block px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 font-mono text-xs"><span>05. Contact</span></a>
             <div class="pt-2 border-t border-slate-200 dark:border-slate-800">
-                <button onclick="showToast('Resume PDF slot — link your resume file here later!')" class="btn-glow w-full py-2 rounded-lg font-mono text-xs bg-cyan-500/10 text-cyan-500 border border-cyan-500/30 flex items-center justify-center gap-2">
+                <a href="mailto:dhavanil@ualberta.ca?subject=Resume%20request" class="btn-glow w-full py-2 rounded-lg font-mono text-xs bg-cyan-500/10 text-cyan-500 border border-cyan-500/30 flex items-center justify-center gap-2">
                     <i data-lucide="file-text" class="w-3.5 h-3.5"></i>
-                    <span>Download Resume (Placeholder)</span>
-                </button>
+                    <span>Request Resume</span>
+                </a>
             </div>
         </div>
     </header>
@@ -250,7 +248,7 @@
                             <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
                             <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
                         </span>
-                        <span>[STATUS_SLOT]: Available for Co-op / Internships</span>
+                        <span>Available May 2027 for 4, 8 or 12-month co-ops</span>
                     </div>
 
                     <!-- Headline -->
@@ -262,15 +260,14 @@
                             Dhavanil Patel.
                         </h1>
                         <h2 class="text-xl sm:text-2xl font-semibold text-slate-600 dark:text-slate-400 pt-1">
-                            Electrical & Computer Engineering <span class="text-cyan-500 font-mono">|</span> Embedded & PCB Systems
+                            Computer Engineering Co-op <span class="text-cyan-500 font-mono">|</span> Digital Design &amp; PCB Hardware
                         </h2>
                     </div>
 
-                    <!-- Short 2-line Placeholder Bio Box -->
-                    <div class="p-4 rounded-xl bg-white/60 dark:bg-slate-900/60 border border-dashed border-slate-300 dark:border-slate-700/80 text-slate-600 dark:text-slate-300 text-sm sm:text-base leading-relaxed">
-                        <span class="block font-mono text-[11px] text-cyan-500 uppercase mb-1">// Bio Summary Placeholder</span>
-                        Building reliable hardware-software interfaces—from custom multi-layer PCBs and FPGA logic design to bare-metal C/C++ firmware and full-stack telemetry tools.
-                    </div>
+                    <!-- Bio summary -->
+                    <p class="text-slate-600 dark:text-slate-300 text-base sm:text-lg leading-relaxed max-w-xl">
+                        I design hardware at several levels: transistor-level logic in a 45 nm process, a RISC-V CPU in VHDL, and 4-layer PCBs in Altium. I also build and measure my circuits on the bench.
+                    </p>
 
                     <!-- Primary CTAs & Social Bar -->
                     <div class="flex flex-wrap items-center gap-4 pt-2">
@@ -287,20 +284,20 @@
 
                         <!-- Quick Social Icons -->
                         <div class="flex items-center gap-2">
-                            <a href="https://github.com" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="btn-glow p-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 hover:text-cyan-500 dark:hover:text-cyan-400 hover:border-cyan-500/40">
+                            <a href="https://github.com/dhavanilp" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="btn-glow p-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 hover:text-cyan-500 dark:hover:text-cyan-400 hover:border-cyan-500/40">
                                 <i data-lucide="github" class="w-4 h-4"></i>
                             </a>
-                            <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="btn-glow p-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 hover:text-cyan-500 dark:hover:text-cyan-400 hover:border-cyan-500/40">
+                            <a href="https://www.linkedin.com/in/dhavanil-patel-a604a6277" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="btn-glow p-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 hover:text-cyan-500 dark:hover:text-cyan-400 hover:border-cyan-500/40">
                                 <i data-lucide="linkedin" class="w-4 h-4"></i>
                             </a>
-                            <a href="#contact" aria-label="Email" class="btn-glow p-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 hover:text-cyan-500 dark:hover:text-cyan-400 hover:border-cyan-500/40">
+                            <a href="mailto:dhavanil@ualberta.ca" aria-label="Email" class="btn-glow p-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 hover:text-cyan-500 dark:hover:text-cyan-400 hover:border-cyan-500/40">
                                 <i data-lucide="mail" class="w-4 h-4"></i>
                             </a>
                         </div>
                     </div>
                 </div>
 
-                <!-- Right Column: Interactive Hardware/System Terminal Skeleton Graphic -->
+                <!-- Right Column: Interactive Hardware/System Terminal Graphic -->
                 <div class="lg:col-span-5">
                     <div class="rounded-2xl bg-slate-900 border border-slate-800 shadow-2xl overflow-hidden text-slate-200">
                         <!-- Terminal Header -->
@@ -321,11 +318,11 @@
                         <div class="grid grid-cols-2 border-b border-slate-800 bg-slate-950/50 font-mono text-xs">
                             <button onclick="switchHeroTab('terminal')" id="tab-terminal" class="btn-glow btn-glow-subtle py-2 px-3 text-cyan-400 border-b-2 border-cyan-400 bg-slate-900/60 flex items-center justify-center gap-1.5">
                                 <i data-lucide="terminal" class="w-3.5 h-3.5"></i>
-                                <span>Firmware CLI</span>
+                                <span>Profile</span>
                             </button>
                             <button onclick="switchHeroTab('block')" id="tab-block" class="btn-glow btn-glow-subtle py-2 px-3 text-slate-400 hover:text-slate-200 border-b-2 border-transparent flex items-center justify-center gap-1.5">
                                 <i data-lucide="circuit-board" class="w-3.5 h-3.5"></i>
-                                <span>Block Diagram</span>
+                                <span>Latest Build</span>
                             </button>
                         </div>
 
@@ -333,15 +330,15 @@
                         <div id="hero-view-terminal" class="p-5 font-mono text-xs space-y-2.5 leading-relaxed">
                             <div class="text-slate-400">$ <span class="text-emerald-400">./probe_engineer</span> --target dhavanil_patel</div>
                             <div class="pl-3 border-l-2 border-slate-800 space-y-1 text-[11px]">
-                                <div><span class="text-cyan-400">[INFO]</span> Discipline: <span class="text-white">Electrical & Computer Eng.</span></div>
-                                <div><span class="text-cyan-400">[ARCH]</span> Core Focus: <span class="text-white">Embedded, PCB, FPGA, Software</span></div>
-                                <div><span class="text-cyan-400">[LOC]</span>  Base: <span class="text-white">Canada (Placeholder)</span></div>
+                                <div><span class="text-cyan-400">[INFO]</span> Discipline: <span class="text-white">Computer Engineering</span></div>
+                                <div><span class="text-cyan-400">[ARCH]</span> Core Focus: <span class="text-white">Digital Design, PCB, Analog</span></div>
+                                <div><span class="text-cyan-400">[LOC]</span>  Base: <span class="text-white">Edmonton, AB</span></div>
                             </div>
                             <div class="text-slate-400 pt-1">$ <span class="text-emerald-400">cat</span> current_stack.json</div>
                             <pre class="bg-slate-950/90 p-3 rounded-lg border border-slate-800/80 text-[11px] text-slate-300 overflow-x-auto">{
-  "hardware": ["Altium", "KiCad", "Oscilloscopes"],
-  "embedded": ["C/C++", "STM32", "FreeRTOS", "VHDL"],
-  "software": ["Python", "Linux", "Git", "React"]
+  "digital": ["VHDL", "Verilog", "Vivado", "Virtuoso"],
+  "board":   ["Altium", "LTspice", "Oscilloscope"],
+  "code":    ["C/C++", "ARM Assembly", "Python"]
 }</pre>
                             <div class="flex items-center gap-2 text-emerald-400 pt-1">
                                 <span>$ status --ready-to-build</span>
@@ -349,32 +346,17 @@
                             </div>
                         </div>
 
-                        <!-- View 2: Hardware Block Architecture Skeleton -->
-                        <div id="hero-view-block" class="hidden p-5 font-mono text-xs space-y-4">
-                            <div class="text-[11px] text-slate-400 flex items-center justify-between">
-                                <span>// SYSTEM ARCHITECTURE SKELETON</span>
-                                <span class="text-emerald-400">3.3V RAIL OK</span>
+                        <!-- View 2: block diagram of the ECE 304 datapath -->
+                        <div id="hero-view-block" class="hidden p-5 font-mono text-xs space-y-3">
+                            <div class="text-[11px] text-slate-400">45 nm CMOS two-channel serial datapath</div>
+                            <div class="grid grid-cols-2 gap-2 text-center">
+                                <div class="p-2.5 rounded-lg border bg-slate-950 border-slate-700"><div class="text-[11px] font-semibold text-white">Encoder A</div><div class="text-[10px] text-slate-400">3-bit thermometer in</div></div>
+                                <div class="p-2.5 rounded-lg border bg-slate-950 border-slate-700"><div class="text-[11px] font-semibold text-white">Encoder B</div><div class="text-[10px] text-slate-400">3-bit thermometer in</div></div>
+                                <div class="p-2.5 rounded-lg border bg-cyan-500/10 border-cyan-500/50"><div class="text-[11px] font-semibold text-white">Shift register A</div><div class="text-[10px] text-slate-400">2-bit, parallel load</div></div>
+                                <div class="p-2.5 rounded-lg border bg-cyan-500/10 border-cyan-500/50"><div class="text-[11px] font-semibold text-white">Shift register B</div><div class="text-[10px] text-slate-400">2-bit, parallel load</div></div>
+                                <div class="col-span-2"><div class="p-2.5 rounded-lg border bg-emerald-500/10 border-emerald-500/50"><div class="text-[11px] font-semibold text-white">4:1 multiplexer</div><div class="text-[10px] text-slate-400">channel select, serial out</div></div></div>
                             </div>
-                            <div class="grid grid-cols-3 gap-2 text-center items-center">
-                                <div class="p-3 rounded-lg bg-slate-950 border border-dashed border-cyan-500/40 space-y-1">
-                                    <i data-lucide="waves" class="w-4 h-4 mx-auto text-cyan-400"></i>
-                                    <div class="text-[11px] font-semibold text-white">Sensors / IO</div>
-                                    <div class="text-[9px] text-slate-400">ADC / SPI / I2C</div>
-                                </div>
-                                <div class="p-3 rounded-lg bg-cyan-500/10 border border-cyan-500/50 space-y-1">
-                                    <i data-lucide="cpu" class="w-4 h-4 mx-auto text-cyan-300"></i>
-                                    <div class="text-[11px] font-semibold text-white">MCU / FPGA</div>
-                                    <div class="text-[9px] text-cyan-300">STM32 / Artix-7</div>
-                                </div>
-                                <div class="p-3 rounded-lg bg-slate-950 border border-dashed border-emerald-500/40 space-y-1">
-                                    <i data-lucide="activity" class="w-4 h-4 mx-auto text-emerald-400"></i>
-                                    <div class="text-[11px] font-semibold text-white">Telemetry UI</div>
-                                    <div class="text-[9px] text-slate-400">Python / Web</div>
-                                </div>
-                            </div>
-                            <div class="p-3 rounded-lg bg-slate-950/80 border border-slate-800 text-[11px] text-slate-400">
-                                <span class="text-cyan-400">Note:</span> You can replace this interactive widget with a custom PCB 3D render, headshot, or live project preview later.
-                            </div>
+                            <a href="#project-serial-datapath" class="inline-block text-cyan-400 hover:underline">Read the project</a>
                         </div>
                     </div>
                 </div>
@@ -389,30 +371,23 @@
                 <div>
                     <div class="flex items-center gap-2 font-mono text-xs text-cyan-600 dark:text-cyan-400 uppercase tracking-wider">
                         <span>01.</span>
-                        <span>// ABOUT & OVERVIEW</span>
+                        <span>// ABOUT</span>
                     </div>
-                    <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mt-1">System Overview</h2>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mt-1">About Me</h2>
                 </div>
-                <span class="hidden sm:inline-block font-mono text-xs px-2.5 py-1 rounded bg-slate-200/70 dark:bg-slate-800/80 text-slate-600 dark:text-slate-400">
-                    SECTION: SKELETON_READY
-                </span>
             </div>
 
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-                <!-- Left Column: Narrative Bio Placeholder -->
-                <div class="lg:col-span-7 p-6 sm:p-8 rounded-2xl bg-white dark:bg-slateCard/70 border border-dashed border-slate-300 dark:border-slate-800 space-y-4">
-                    <div class="flex items-center justify-between">
-                        <span class="font-mono text-xs text-cyan-500 uppercase">[BIO_NARRATIVE_SLOT]</span>
-                        <span class="text-xs font-mono text-slate-400">~150–200 words recommended</span>
-                    </div>
+                <!-- Left Column: Bio -->
+                <div class="lg:col-span-7 p-6 sm:p-8 rounded-2xl bg-white dark:bg-slateCard/70 border border-slate-200 dark:border-slate-800 space-y-4">
                     <p class="text-slate-600 dark:text-slate-300 leading-relaxed text-sm sm:text-base">
-                        <strong>[Paragraph 1 — Background & Motivation]:</strong> I am an Electrical & Computer Engineering student passionate about bridging the physical and digital worlds. Whether it is routing high-speed differential pairs on a custom PCB or writing deterministic firmware in C, I enjoy solving engineering problems from the silicon up.
+                        I'm a Computer Engineering co-op student at the University of Alberta, graduating in April 2028. Most of my recent work is digital: sizing transistors and checking process corners in Cadence Virtuoso, and building a RISC-V processor in VHDL.
                     </p>
                     <p class="text-slate-600 dark:text-slate-300 leading-relaxed text-sm sm:text-base">
-                        <strong>[Paragraph 2 — Current Focus]:</strong> Right now, this section acts as a placeholder for your personal story, university clubs (e.g., Formula SAE, Robotics, Satellite team), and what kind of engineering problems excite you most.
+                        Outside class I'm on the electrical team of the Autonomous Robotic Vehicle Project (ARVP), where I design boards in Altium and solder them for the team's RoboSub vehicle. I'm also working toward an Altium Designer IPC certification.
                     </p>
-                    <p class="text-slate-500 dark:text-slate-400 text-xs font-mono pt-2">
-                        &gt; Tip: When we populate this later, we can highlight specific lab equipment, microcontrollers, or software architectures you've worked with.
+                    <p class="text-slate-600 dark:text-slate-300 leading-relaxed text-sm sm:text-base">
+                        I'm looking for a hardware co-op starting May 2027 in digital design, FPGA or board design.
                     </p>
                 </div>
 
@@ -424,8 +399,8 @@
                             <i data-lucide="graduation-cap" class="w-5 h-5"></i>
                         </div>
                         <div class="text-xs font-mono text-slate-400 uppercase">Education</div>
-                        <div class="font-bold text-slate-900 dark:text-white mt-0.5">B.Sc. in ECE</div>
-                        <div class="text-xs text-slate-500 dark:text-slate-400 mt-1 font-mono">[University Name Slot]</div>
+                        <div class="font-bold text-slate-900 dark:text-white mt-0.5">B.Sc. Computer Engineering</div>
+                        <div class="text-xs text-slate-500 dark:text-slate-400 mt-1 font-mono">University of Alberta, 2028</div>
                     </div>
 
                     <!-- Bento Card 2: Hardware Focus -->
@@ -434,8 +409,8 @@
                             <i data-lucide="cpu" class="w-5 h-5"></i>
                         </div>
                         <div class="text-xs font-mono text-slate-400 uppercase">Hardware Focus</div>
-                        <div class="font-bold text-slate-900 dark:text-white mt-0.5">PCB & Embedded</div>
-                        <div class="text-xs text-slate-500 dark:text-slate-400 mt-1 font-mono">Schematic to Bring-up</div>
+                        <div class="font-bold text-slate-900 dark:text-white mt-0.5">Digital IC, FPGA &amp; PCB</div>
+                        <div class="text-xs text-slate-500 dark:text-slate-400 mt-1 font-mono">Schematic to bench test</div>
                     </div>
 
                     <!-- Bento Card 3: Software Stack -->
@@ -444,8 +419,8 @@
                             <i data-lucide="code-2" class="w-5 h-5"></i>
                         </div>
                         <div class="text-xs font-mono text-slate-400 uppercase">Software Stack</div>
-                        <div class="font-bold text-slate-900 dark:text-white mt-0.5">C/C++ & Python</div>
-                        <div class="text-xs text-slate-500 dark:text-slate-400 mt-1 font-mono">RTOS, Linux & Tooling</div>
+                        <div class="font-bold text-slate-900 dark:text-white mt-0.5">C/C++ &amp; Python</div>
+                        <div class="text-xs text-slate-500 dark:text-slate-400 mt-1 font-mono">ARM Assembly, SQL, Java</div>
                     </div>
 
                     <!-- Bento Card 4: Location / Availability -->
@@ -454,14 +429,14 @@
                             <i data-lucide="map-pin" class="w-5 h-5"></i>
                         </div>
                         <div class="text-xs font-mono text-slate-400 uppercase">Location</div>
-                        <div class="font-bold text-slate-900 dark:text-white mt-0.5">[City, Province]</div>
-                        <div class="text-xs text-emerald-500 mt-1 font-mono">Open to Relocation</div>
+                        <div class="font-bold text-slate-900 dark:text-white mt-0.5">Edmonton, Alberta</div>
+                        <div class="text-xs text-emerald-600 dark:text-emerald-400 mt-1 font-mono">Available May 2027</div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- 4. CATEGORIZED SKILLS / TECH STACK SKELETON -->
+        <!-- 4. CATEGORIZED SKILLS / TECH STACK -->
         <section id="skills" class="py-16 md:py-20 border-b border-slate-200/70 dark:border-slate-800/70">
             <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
                 <div>
@@ -486,7 +461,7 @@
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                 
                 <!-- Category 1: Hardware & EDA -->
-                <div class="skill-card p-6 rounded-2xl bg-white dark:bg-slateCard/70 border border-dashed border-slate-300 dark:border-slate-800 space-y-4" data-category="hardware">
+                <div class="skill-card p-6 rounded-2xl bg-white dark:bg-slateCard/70 border border-slate-200 dark:border-slate-800 space-y-4" data-category="hardware">
                     <div class="flex items-center justify-between">
                         <div class="flex items-center gap-3">
                             <div class="p-2 rounded-lg bg-cyan-500/10 text-cyan-500">
@@ -494,23 +469,22 @@
                             </div>
                             <div>
                                 <h3 class="font-bold text-slate-900 dark:text-white">Hardware & EDA</h3>
-                                <p class="text-xs font-mono text-slate-400">PCB Design & Simulation</p>
+                                <p class="text-xs font-mono text-slate-400">Board, IC and circuit simulation</p>
                             </div>
                         </div>
-                        <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-400">SLOT_01</span>
                     </div>
                     <div class="flex flex-wrap gap-2 pt-1">
                         <span class="px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300">Altium Designer</span>
-                        <span class="px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300">KiCad</span>
+                        <span class="px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300">4-Layer PCB Layout</span>
+                        <span class="px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300">Schematic Capture</span>
+                        <span class="px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300">DRC &amp; Gerber X2 Output</span>
                         <span class="px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300">LTspice</span>
-                        <span class="px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300">Multi-Layer PCB Layout</span>
-                        <span class="px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300">BOM & DFM</span>
-                        <span class="px-3 py-1.5 rounded-lg text-xs font-mono border border-dashed border-cyan-500/40 text-cyan-500">+ Add Skill</span>
+                        <span class="px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300">Cadence Virtuoso / ADE</span>
                     </div>
                 </div>
 
                 <!-- Category 2: Embedded & HDL -->
-                <div class="skill-card p-6 rounded-2xl bg-white dark:bg-slateCard/70 border border-dashed border-slate-300 dark:border-slate-800 space-y-4" data-category="embedded">
+                <div class="skill-card p-6 rounded-2xl bg-white dark:bg-slateCard/70 border border-slate-200 dark:border-slate-800 space-y-4" data-category="embedded">
                     <div class="flex items-center justify-between">
                         <div class="flex items-center gap-3">
                             <div class="p-2 rounded-lg bg-emerald-500/10 text-emerald-500">
@@ -518,23 +492,24 @@
                             </div>
                             <div>
                                 <h3 class="font-bold text-slate-900 dark:text-white">Embedded & HDL</h3>
-                                <p class="text-xs font-mono text-slate-400">Microcontrollers, RTOS & FPGA</p>
+                                <p class="text-xs font-mono text-slate-400">Microcontrollers and FPGA</p>
                             </div>
                         </div>
-                        <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-400">SLOT_02</span>
                     </div>
                     <div class="flex flex-wrap gap-2 pt-1">
-                        <span class="px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300">Embedded C / C++</span>
-                        <span class="px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300">STM32 / ARM Cortex-M</span>
-                        <span class="px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300">ESP32</span>
-                        <span class="px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300">FreeRTOS</span>
-                        <span class="px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300">VHDL / SystemVerilog</span>
-                        <span class="px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300">UART / SPI / I2C / CAN</span>
+                        <span class="px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300">VHDL</span>
+                        <span class="px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300">Verilog</span>
+                        <span class="px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300">Xilinx Vivado</span>
+                        <span class="px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300">ARM Assembly</span>
+                        <span class="px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300">Embedded C/C++</span>
+                        <span class="px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300">STM32 IDE</span>
+                        <span class="px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300">ESP32-S3</span>
+                        <span class="px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300">Raspberry Pi</span>
                     </div>
                 </div>
 
                 <!-- Category 3: Software & Systems -->
-                <div class="skill-card p-6 rounded-2xl bg-white dark:bg-slateCard/70 border border-dashed border-slate-300 dark:border-slate-800 space-y-4" data-category="software">
+                <div class="skill-card p-6 rounded-2xl bg-white dark:bg-slateCard/70 border border-slate-200 dark:border-slate-800 space-y-4" data-category="software">
                     <div class="flex items-center justify-between">
                         <div class="flex items-center gap-3">
                             <div class="p-2 rounded-lg bg-cyan-500/10 text-cyan-500">
@@ -542,23 +517,24 @@
                             </div>
                             <div>
                                 <h3 class="font-bold text-slate-900 dark:text-white">Software & Systems</h3>
-                                <p class="text-xs font-mono text-slate-400">Languages, OS & Scripting</p>
+                                <p class="text-xs font-mono text-slate-400">Languages and version control</p>
                             </div>
                         </div>
-                        <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-400">SLOT_03</span>
                     </div>
                     <div class="flex flex-wrap gap-2 pt-1">
-                        <span class="px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300">Python</span>
                         <span class="px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300">C / C++</span>
-                        <span class="px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300">MATLAB</span>
-                        <span class="px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300">Linux / Bash</span>
-                        <span class="px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300">TypeScript / React</span>
-                        <span class="px-3 py-1.5 rounded-lg text-xs font-mono border border-dashed border-cyan-500/40 text-cyan-500">+ Add Skill</span>
+                        <span class="px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300">Python</span>
+                        <span class="px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300">SQL</span>
+                        <span class="px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300">Java</span>
+                        <span class="px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300">Kotlin</span>
+                        <span class="px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300">JavaScript</span>
+                        <span class="px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300">HTML / CSS</span>
+                        <span class="px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300">Git / GitHub</span>
                     </div>
                 </div>
 
                 <!-- Category 4: Lab Tools & Workflow -->
-                <div class="skill-card p-6 rounded-2xl bg-white dark:bg-slateCard/70 border border-dashed border-slate-300 dark:border-slate-800 space-y-4" data-category="tools">
+                <div class="skill-card p-6 rounded-2xl bg-white dark:bg-slateCard/70 border border-slate-200 dark:border-slate-800 space-y-4" data-category="tools">
                     <div class="flex items-center justify-between">
                         <div class="flex items-center gap-3">
                             <div class="p-2 rounded-lg bg-emerald-500/10 text-emerald-500">
@@ -566,25 +542,27 @@
                             </div>
                             <div>
                                 <h3 class="font-bold text-slate-900 dark:text-white">Tools & Lab Equipment</h3>
-                                <p class="text-xs font-mono text-slate-400">Testing, Debugging & DevOps</p>
+                                <p class="text-xs font-mono text-slate-400">Test, assembly and fabrication</p>
                             </div>
                         </div>
-                        <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-400">SLOT_04</span>
                     </div>
                     <div class="flex flex-wrap gap-2 pt-1">
-                        <span class="px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300">Oscilloscopes</span>
-                        <span class="px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300">Logic Analyzers</span>
-                        <span class="px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300">SMD Soldering / Reflow</span>
-                        <span class="px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300">Git / GitHub</span>
-                        <span class="px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300">Xilinx Vivado</span>
-                        <span class="px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300">CMake / GDB</span>
+                        <span class="px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300">Oscilloscope</span>
+                        <span class="px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300">Multimeter</span>
+                        <span class="px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300">Soldering</span>
+                        <span class="px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300">Breadboard Prototyping</span>
+                        <span class="px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300">WaveForms</span>
+                        <span class="px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300">PCB Mill</span>
+                        <span class="px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300">3D Printing</span>
+                        <span class="px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300">OnShape</span>
+                        <span class="px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300">Power BI / Excel</span>
                     </div>
                 </div>
 
             </div>
         </section>
 
-        <!-- 5. EXPERIENCE TIMELINE SKELETON -->
+        <!-- 5. EXPERIENCE TIMELINE -->
         <section id="experience" class="py-16 md:py-20 border-b border-slate-200/70 dark:border-slate-800/70">
             <div class="flex items-center justify-between mb-12">
                 <div>
@@ -594,80 +572,61 @@
                     </div>
                     <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mt-1">Experience Timeline</h2>
                 </div>
-                <span class="hidden sm:inline-block font-mono text-xs px-2.5 py-1 rounded bg-slate-200/70 dark:bg-slate-800/80 text-slate-600 dark:text-slate-400">
-                    3 SKELETON NODES
-                </span>
             </div>
 
             <!-- Vertical Timeline Container -->
             <div class="relative pl-6 sm:pl-8 border-l-2 border-slate-200 dark:border-slate-800 space-y-10">
 
-                <!-- Timeline Node 1 -->
                 <div class="relative group">
-                    <!-- Dot Marker -->
-                    <span class="absolute -left-[31px] sm:-left-[39px] top-1.5 w-4 h-4 rounded-full bg-cyan-500 ring-4 ring-slate-50 dark:ring-obsidian"></span>
-                    
-                    <div class="p-6 rounded-2xl bg-white dark:bg-slateCard/70 border border-dashed border-slate-300 dark:border-slate-800 group-hover:border-cyan-500/40 transition-all">
-                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+                    <span class="absolute -left-[31px] sm:-left-[41px] top-1.5 w-4 h-4 rounded-full bg-cyan-500 ring-4 ring-slate-50 dark:ring-obsidian"></span>
+                    <div class="p-6 rounded-2xl bg-white dark:bg-slateCard/70 border border-slate-200 dark:border-slate-800 group-hover:border-cyan-500/40 transition-all">
+                        <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-2 mb-3">
                             <div>
-                                <span class="text-[11px] font-mono text-cyan-500 uppercase">[EXPERIENCE_SLOT_01]</span>
-                                <h3 class="text-lg font-bold text-slate-900 dark:text-white">Embedded / Hardware Engineering Intern (Placeholder)</h3>
-                                <p class="text-sm font-medium text-slate-500 dark:text-slate-400">Company or Engineering Student Team • Location</p>
+                                <h3 class="text-lg font-bold text-slate-900 dark:text-white">Data Engineering Intern</h3>
+                                <p class="text-sm font-medium text-slate-500 dark:text-slate-400">Ledcor Group of Companies</p>
                             </div>
-                            <span class="self-start sm:self-auto px-3 py-1 rounded-full text-xs font-mono bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 border border-cyan-500/20">
-                                May 202X — Present
-                            </span>
+                            <span class="self-start shrink-0 px-3 py-1 rounded-full text-xs font-mono bg-cyan-500/10 text-cyan-700 dark:text-cyan-400 border border-cyan-500/20">Jan 2026 – Sep 2026</span>
                         </div>
-                        <ul class="space-y-2 text-sm text-slate-600 dark:text-slate-300 list-disc list-inside">
-                            <li><strong>[Action + Context + Result]:</strong> Placeholder bullet describing PCB design, schematic capture, or firmware bring-up.</li>
-                            <li><strong>[Action + Tool + Metric]:</strong> Placeholder bullet highlighting communication protocols (CAN, SPI, I2C) or test automation scripts.</li>
-                            <li><strong>[Collaboration / Impact]:</strong> Placeholder bullet ready to be swapped with your real resume bullet points.</li>
+                        <ul class="space-y-2 text-sm text-slate-600 dark:text-slate-300 list-disc pl-5">
+                            <li>Built structured SQL tables, joins, merges and queries for project reporting, cutting retrieval times by 20%.</li>
+                            <li>Built automated Power BI and Excel reports from several data sources, reducing daily operating costs by up to 9%.</li>
+                            <li>Coordinated with the shop floor over 8 months to track engineering deliverables and flag deployment risks.</li>
                         </ul>
                     </div>
                 </div>
 
-                <!-- Timeline Node 2 -->
                 <div class="relative group">
-                    <span class="absolute -left-[31px] sm:-left-[39px] top-1.5 w-4 h-4 rounded-full bg-slate-300 dark:bg-slate-700 group-hover:bg-emerald-500 ring-4 ring-slate-50 dark:ring-obsidian transition-colors"></span>
-                    
-                    <div class="p-6 rounded-2xl bg-white dark:bg-slateCard/70 border border-dashed border-slate-300 dark:border-slate-800 group-hover:border-emerald-500/40 transition-all">
-                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+                    <span class="absolute -left-[31px] sm:-left-[41px] top-1.5 w-4 h-4 rounded-full bg-emerald-500 ring-4 ring-slate-50 dark:ring-obsidian"></span>
+                    <div class="p-6 rounded-2xl bg-white dark:bg-slateCard/70 border border-slate-200 dark:border-slate-800 group-hover:border-emerald-500/40 transition-all">
+                        <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-2 mb-3">
                             <div>
-                                <span class="text-[11px] font-mono text-emerald-500 uppercase">[EXPERIENCE_SLOT_02]</span>
-                                <h3 class="text-lg font-bold text-slate-900 dark:text-white">Electrical Sub-Team Member / Lead (Placeholder)</h3>
-                                <p class="text-sm font-medium text-slate-500 dark:text-slate-400">University Engineering Design Team (e.g., FSAE / Robotics / Aero)</p>
+                                <h3 class="text-lg font-bold text-slate-900 dark:text-white">Computer Engineering Intern</h3>
+                                <p class="text-sm font-medium text-slate-500 dark:text-slate-400">Alberta Computers for Schools (ACFS)</p>
                             </div>
-                            <span class="self-start sm:self-auto px-3 py-1 rounded-full text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400">
-                                Sep 202X — Apr 202X
-                            </span>
+                            <span class="self-start shrink-0 px-3 py-1 rounded-full text-xs font-mono bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20">May 2025 – Sep 2025</span>
                         </div>
-                        <ul class="space-y-2 text-sm text-slate-600 dark:text-slate-300 list-disc list-inside">
-                            <li>Placeholder for custom harness, power distribution board, or sensor interface module design.</li>
-                            <li>Placeholder for writing embedded C drivers or telemetry dashboards used during competition testing.</li>
-                            <li>Placeholder for hardware validation using oscilloscopes, electronic loads, and logic analyzers.</li>
+                        <ul class="space-y-2 text-sm text-slate-600 dark:text-slate-300 list-disc pl-5">
+                            <li>Tested motherboards, phones, desktops and laptops with multimeters and benchmarking software, then soldered in replacement parts. Refurbished 320+ systems.</li>
+                            <li>Built an order and inventory tracker that cut pending orders by 78%, the first reduction in two years.</li>
+                            <li>Organized and erased SATA, PCIe and NVMe drives so working components were faster to find.</li>
                         </ul>
                     </div>
                 </div>
 
-                <!-- Timeline Node 3 -->
                 <div class="relative group">
-                    <span class="absolute -left-[31px] sm:-left-[39px] top-1.5 w-4 h-4 rounded-full bg-slate-300 dark:bg-slate-700 group-hover:bg-cyan-500 ring-4 ring-slate-50 dark:ring-obsidian transition-colors"></span>
-                    
-                    <div class="p-6 rounded-2xl bg-white dark:bg-slateCard/70 border border-dashed border-slate-300 dark:border-slate-800 group-hover:border-cyan-500/40 transition-all">
-                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+                    <span class="absolute -left-[31px] sm:-left-[41px] top-1.5 w-4 h-4 rounded-full bg-cyan-500 ring-4 ring-slate-50 dark:ring-obsidian"></span>
+                    <div class="p-6 rounded-2xl bg-white dark:bg-slateCard/70 border border-slate-200 dark:border-slate-800 group-hover:border-cyan-500/40 transition-all">
+                        <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-2 mb-3">
                             <div>
-                                <span class="text-[11px] font-mono text-cyan-500 uppercase">[EXPERIENCE_SLOT_03]</span>
-                                <h3 class="text-lg font-bold text-slate-900 dark:text-white">Undergraduate Research / Teaching Assistant (Placeholder)</h3>
-                                <p class="text-sm font-medium text-slate-500 dark:text-slate-400">Department of Electrical & Computer Engineering</p>
+                                <h3 class="text-lg font-bold text-slate-900 dark:text-white">Electrical Team Member</h3>
+                                <p class="text-sm font-medium text-slate-500 dark:text-slate-400">Autonomous Robotic Vehicle Project (ARVP), University of Alberta</p>
                             </div>
-                            <span class="self-start sm:self-auto px-3 py-1 rounded-full text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400">
-                                Jan 202X — Aug 202X
-                            </span>
+                            <span class="self-start shrink-0 px-3 py-1 rounded-full text-xs font-mono bg-cyan-500/10 text-cyan-700 dark:text-cyan-400 border border-cyan-500/20">Dec 2024 – Present</span>
                         </div>
-                        <ul class="space-y-2 text-sm text-slate-600 dark:text-slate-300 list-disc list-inside">
-                            <li>Placeholder bullet for academic research, lab development, or software tooling role.</li>
-                            <li>Placeholder bullet for FPGA synthesis, signal processing, or automated testing pipeline.</li>
-                            <li>Easily add or remove timeline nodes as we fill in your background.</li>
+                        <ul class="space-y-2 text-sm text-slate-600 dark:text-slate-300 list-disc pl-5">
+                            <li>Designed a 5 V to 3.3 V LDO regulator board in Altium, from layer stackup and routing to Gerber X2 outputs.</li>
+                            <li>Drew schematics in Altium for boards the team fabricated and tested.</li>
+                            <li>Soldered and assembled a PCB used in the RoboSub 2025 vehicle.</li>
                         </ul>
                     </div>
                 </div>
@@ -675,257 +634,152 @@
             </div>
         </section>
 
-        <!-- 6. FEATURED PROJECTS GRID SKELETON -->
+        <!-- 6. FEATURED PROJECTS -->
         <section id="projects" class="py-16 md:py-20 border-b border-slate-200/70 dark:border-slate-800/70">
             <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
                 <div>
                     <div class="flex items-center gap-2 font-mono text-xs text-cyan-600 dark:text-cyan-400 uppercase tracking-wider">
                         <span>04.</span>
-                        <span>// ENGINEERING BUILDS</span>
+                        <span>// PROJECTS</span>
                     </div>
                     <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mt-1">Featured Projects</h2>
                 </div>
 
                 <!-- Project Category Filter Tabs -->
                 <div class="flex flex-wrap gap-1.5 font-mono text-xs">
-                    <button onclick="filterProjects('all')" class="btn-glow btn-glow-solid proj-tab px-3.5 py-1.5 rounded-lg bg-cyan-500 text-slate-950 font-semibold" data-filter="all"><span>All (6)</span></button>
-                    <button onclick="filterProjects('pcb')" class="btn-glow proj-tab px-3.5 py-1.5 rounded-lg bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-slate-800 hover:border-cyan-500/40" data-filter="pcb"><span>Hardware / PCB</span></button>
-                    <button onclick="filterProjects('fpga')" class="btn-glow proj-tab px-3.5 py-1.5 rounded-lg bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-slate-800 hover:border-cyan-500/40" data-filter="fpga"><span>FPGA / HDL</span></button>
-                    <button onclick="filterProjects('software')" class="btn-glow proj-tab px-3.5 py-1.5 rounded-lg bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-slate-800 hover:border-cyan-500/40" data-filter="software"><span>Software</span></button>
+                    <button onclick="filterProjects('all')" class="btn-glow btn-glow-solid proj-tab px-3.5 py-1.5 rounded-lg bg-cyan-500 text-slate-950 font-semibold" data-filter="all"><span>All (8)</span></button>
+                    <button onclick="filterProjects('digital')" class="btn-glow proj-tab px-3.5 py-1.5 rounded-lg bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-slate-800 hover:border-cyan-500/40" data-filter="digital"><span>Digital / IC</span></button>
+                    <button onclick="filterProjects('pcb')" class="btn-glow proj-tab px-3.5 py-1.5 rounded-lg bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-slate-800 hover:border-cyan-500/40" data-filter="pcb"><span>PCB</span></button>
+                    <button onclick="filterProjects('analog')" class="btn-glow proj-tab px-3.5 py-1.5 rounded-lg bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-slate-800 hover:border-cyan-500/40" data-filter="analog"><span>Analog / Power</span></button>
+                    <button onclick="filterProjects('embedded')" class="btn-glow proj-tab px-3.5 py-1.5 rounded-lg bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-slate-800 hover:border-cyan-500/40" data-filter="embedded"><span>Embedded</span></button>
+                    <button onclick="filterProjects('mechanical')" class="btn-glow proj-tab px-3.5 py-1.5 rounded-lg bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-slate-800 hover:border-cyan-500/40" data-filter="mechanical"><span>Mechanical</span></button>
                 </div>
             </div>
 
-            <!-- 6 Project Skeleton Cards Grid -->
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
 
-                <!-- Project Card 1 (Hardware / PCB) -->
-                <article class="project-card group rounded-2xl bg-white dark:bg-slateCard/70 border border-dashed border-slate-300 dark:border-slate-800 hover:border-cyan-500/50 overflow-hidden flex flex-col justify-between transition-all duration-300 hover:-translate-y-1" data-category="pcb">
-                    <div>
-                        <!-- Diagram / Image Placeholder Banner -->
-                        <div class="h-44 bg-slate-900 relative overflow-hidden flex flex-col items-center justify-center p-4 border-b border-slate-800">
+                <article class="project-card group rounded-2xl bg-white dark:bg-slateCard/70 border border-slate-200 dark:border-slate-800 hover:border-cyan-500/50 overflow-hidden flex flex-col transition-all duration-300 hover:-translate-y-1" data-category="digital">
+                    <div class="h-44 bg-slate-900 relative overflow-hidden flex items-center justify-center border-b border-slate-800">
                             <div class="absolute inset-0 bg-grid-pattern opacity-40"></div>
-                            <i data-lucide="circuit-board" class="w-10 h-10 text-cyan-400/70 mb-2 relative z-10 group-hover:scale-110 transition-transform"></i>
-                            <span class="font-mono text-[11px] text-slate-400 relative z-10">[3D PCB Render / Photo Slot]</span>
-                            <span class="absolute top-3 left-3 font-mono text-[10px] px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-300 border border-cyan-500/30">HARDWARE / PCB</span>
-                            <span class="absolute top-3 right-3 font-mono text-[10px] text-slate-400">PROJ_01</span>
-                        </div>
-
-                        <div class="p-5 space-y-3">
-                            <h3 class="text-lg font-bold text-slate-900 dark:text-white group-hover:text-cyan-500 transition-colors">
-                                Custom STM32 Flight / Sensor Controller
-                            </h3>
-                            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 line-clamp-2">
-                                [2-Line Description Slot]: 4-layer PCB featuring STM32F4, buck converter power stage, CAN transceiver, and IMU sensor fusion.
-                            </p>
-                            <!-- Tech Stack Pills -->
-                            <div class="flex flex-wrap gap-1.5 pt-1">
-                                <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-300">Altium</span>
-                                <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-300">STM32</span>
-                                <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-300">Embedded C</span>
-                            </div>
-                        </div>
+                            <i data-lucide="cpu" class="w-12 h-12 text-cyan-400/80 relative z-10"></i>
+                            <span class="absolute top-3 left-3 z-10 font-mono text-[10px] px-2 py-0.5 rounded bg-slate-950/85 text-cyan-300 border border-cyan-500/40">DIGITAL / HDL</span>
                     </div>
-
-                    <!-- Card Footer Links -->
-                    <div class="px-5 py-3.5 border-t border-slate-200/70 dark:border-slate-800/80 flex items-center justify-between text-xs font-mono">
-                        <button onclick="showToast('GitHub repo link placeholder')" class="btn-glow btn-glow-subtle px-2.5 py-1.5 rounded-lg inline-flex items-center gap-1.5 text-slate-600 dark:text-slate-400 hover:text-cyan-500">
-                            <i data-lucide="github" class="w-3.5 h-3.5"></i>
-                            <span>Source / Files</span>
-                        </button>
-                        <button onclick="showToast('Schematics PDF / Interactive viewer link placeholder')" class="btn-glow btn-glow-subtle px-2.5 py-1.5 rounded-lg inline-flex items-center gap-1.5 text-cyan-600 dark:text-cyan-400 hover:underline">
-                            <span>Schematics</span>
-                            <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
-                        </button>
+                    <div class="p-5 space-y-3 flex-1">
+                        <h3 class="text-lg font-bold text-slate-900 dark:text-white">RISC-V CPU in VHDL</h3>
+                        <p class="text-sm text-slate-600 dark:text-slate-400">A RISC-V processor built two ways, single-cycle and multi-cycle, each with its own controller and datapath.</p>
+                        <div class="flex flex-wrap gap-1.5 pt-1"><span class="px-2 py-0.5 rounded text-[11px] font-mono bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-300">VHDL</span><span class="px-2 py-0.5 rounded text-[11px] font-mono bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-300">RISC-V</span><span class="px-2 py-0.5 rounded text-[11px] font-mono bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-300">CPU Architecture</span></div>
+                    </div>
+                    <div class="px-5 py-3.5 border-t border-slate-200/70 dark:border-slate-800/80 text-xs font-mono">
+                        <a href="#project-riscv-cpu" aria-label="Details: RISC-V CPU in VHDL" class="btn-glow btn-glow-subtle px-2.5 py-1.5 rounded-lg inline-flex items-center gap-1.5 text-cyan-700 dark:text-cyan-400"><span>Details</span><i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></a>
                     </div>
                 </article>
 
-                <!-- Project Card 2 (FPGA / HDL) -->
-                <article class="project-card group rounded-2xl bg-white dark:bg-slateCard/70 border border-dashed border-slate-300 dark:border-slate-800 hover:border-emerald-500/50 overflow-hidden flex flex-col justify-between transition-all duration-300 hover:-translate-y-1" data-category="fpga">
-                    <div>
-                        <div class="h-44 bg-slate-900 relative overflow-hidden flex flex-col items-center justify-center p-4 border-b border-slate-800">
-                            <div class="absolute inset-0 bg-grid-pattern opacity-40"></div>
-                            <i data-lucide="cpu" class="w-10 h-10 text-emerald-400/70 mb-2 relative z-10 group-hover:scale-110 transition-transform"></i>
-                            <span class="font-mono text-[11px] text-slate-400 relative z-10">[RTL Diagram / Waveform Slot]</span>
-                            <span class="absolute top-3 left-3 font-mono text-[10px] px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">FPGA / HDL</span>
-                            <span class="absolute top-3 right-3 font-mono text-[10px] text-slate-400">PROJ_02</span>
-                        </div>
-
-                        <div class="p-5 space-y-3">
-                            <h3 class="text-lg font-bold text-slate-900 dark:text-white group-hover:text-emerald-500 transition-colors">
-                                RISC-V / Pipelined Processor Core on FPGA
-                            </h3>
-                            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 line-clamp-2">
-                                [2-Line Description Slot]: Synthesizable CPU core written in VHDL/SystemVerilog with hazard detection, UART bootloader, and testbench suite.
-                            </p>
-                            <div class="flex flex-wrap gap-1.5 pt-1">
-                                <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-300">SystemVerilog</span>
-                                <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-300">Vivado</span>
-                                <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-300">Artix-7</span>
-                            </div>
-                        </div>
+                <article class="project-card group rounded-2xl bg-white dark:bg-slateCard/70 border border-slate-200 dark:border-slate-800 hover:border-cyan-500/50 overflow-hidden flex flex-col transition-all duration-300 hover:-translate-y-1" data-category="digital">
+                    <div class="h-44 bg-slate-900 relative overflow-hidden flex items-center justify-center border-b border-slate-800">
+                            <img src="assets/tspc-schematic.webp" alt="Transistor-level schematic of the TSPC flip-flop" width="1400" height="714" loading="lazy" class="absolute inset-0 w-full h-full object-cover">
+                            <span class="absolute top-3 left-3 z-10 font-mono text-[10px] px-2 py-0.5 rounded bg-slate-950/85 text-cyan-300 border border-cyan-500/40">DIGITAL IC</span>
                     </div>
-
-                    <div class="px-5 py-3.5 border-t border-slate-200/70 dark:border-slate-800/80 flex items-center justify-between text-xs font-mono">
-                        <button onclick="showToast('GitHub repo link placeholder')" class="btn-glow btn-glow-subtle px-2.5 py-1.5 rounded-lg inline-flex items-center gap-1.5 text-slate-600 dark:text-slate-400 hover:text-emerald-500">
-                            <i data-lucide="github" class="w-3.5 h-3.5"></i>
-                            <span>RTL Repo</span>
-                        </button>
-                        <button onclick="showToast('Architecture doc placeholder')" class="btn-glow btn-glow-subtle px-2.5 py-1.5 rounded-lg inline-flex items-center gap-1.5 text-emerald-600 dark:text-emerald-400 hover:underline">
-                            <span>Block Spec</span>
-                            <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
-                        </button>
+                    <div class="p-5 space-y-3 flex-1">
+                        <h3 class="text-lg font-bold text-slate-900 dark:text-white">45 nm CMOS Serial Datapath</h3>
+                        <p class="text-sm text-slate-600 dark:text-slate-400">Transistor-level logic library in Cadence, integrated into a two-channel encoder, shift register and mux system.</p>
+                        <div class="flex flex-wrap gap-1.5 pt-1"><span class="px-2 py-0.5 rounded text-[11px] font-mono bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-300">Cadence Virtuoso</span><span class="px-2 py-0.5 rounded text-[11px] font-mono bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-300">45 nm CMOS</span><span class="px-2 py-0.5 rounded text-[11px] font-mono bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-300">Process Corners</span><span class="px-2 py-0.5 rounded text-[11px] font-mono bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-300">TSPC</span></div>
+                    </div>
+                    <div class="px-5 py-3.5 border-t border-slate-200/70 dark:border-slate-800/80 text-xs font-mono">
+                        <a href="#project-serial-datapath" aria-label="Details: 45 nm CMOS Serial Datapath" class="btn-glow btn-glow-subtle px-2.5 py-1.5 rounded-lg inline-flex items-center gap-1.5 text-cyan-700 dark:text-cyan-400"><span>Details</span><i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></a>
                     </div>
                 </article>
 
-                <!-- Project Card 3 (Software) -->
-                <article class="project-card group rounded-2xl bg-white dark:bg-slateCard/70 border border-dashed border-slate-300 dark:border-slate-800 hover:border-cyan-500/50 overflow-hidden flex flex-col justify-between transition-all duration-300 hover:-translate-y-1" data-category="software">
-                    <div>
-                        <div class="h-44 bg-slate-900 relative overflow-hidden flex flex-col items-center justify-center p-4 border-b border-slate-800">
-                            <div class="absolute inset-0 bg-grid-pattern opacity-40"></div>
-                            <i data-lucide="activity" class="w-10 h-10 text-cyan-400/70 mb-2 relative z-10 group-hover:scale-110 transition-transform"></i>
-                            <span class="font-mono text-[11px] text-slate-400 relative z-10">[UI Screenshot / Telemetry Plot Slot]</span>
-                            <span class="absolute top-3 left-3 font-mono text-[10px] px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-300 border border-cyan-500/30">SOFTWARE</span>
-                            <span class="absolute top-3 right-3 font-mono text-[10px] text-slate-400">PROJ_03</span>
-                        </div>
-
-                        <div class="p-5 space-y-3">
-                            <h3 class="text-lg font-bold text-slate-900 dark:text-white group-hover:text-cyan-500 transition-colors">
-                                Real-Time Serial & CAN Bus Telemetry Studio
-                            </h3>
-                            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 line-clamp-2">
-                                [2-Line Description Slot]: Desktop/Web dashboard for decoding live hardware packets, plotting high-rate sensor streams, and logging CSVs.
-                            </p>
-                            <div class="flex flex-wrap gap-1.5 pt-1">
-                                <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-300">Python</span>
-                                <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-300">React</span>
-                                <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-300">WebSockets</span>
-                            </div>
-                        </div>
+                <article class="project-card group rounded-2xl bg-white dark:bg-slateCard/70 border border-slate-200 dark:border-slate-800 hover:border-cyan-500/50 overflow-hidden flex flex-col transition-all duration-300 hover:-translate-y-1" data-category="analog">
+                    <div class="h-44 bg-slate-900 relative overflow-hidden flex items-center justify-center border-b border-slate-800">
+                            <img src="assets/amp-scope.webp" alt="Oscilloscope showing the amplifier output at 12.3 volts peak to peak" width="860" height="600" loading="lazy" class="absolute inset-0 w-full h-full object-cover">
+                            <span class="absolute top-3 left-3 z-10 font-mono text-[10px] px-2 py-0.5 rounded bg-slate-950/85 text-cyan-300 border border-cyan-500/40">ANALOG</span>
                     </div>
-
-                    <div class="px-5 py-3.5 border-t border-slate-200/70 dark:border-slate-800/80 flex items-center justify-between text-xs font-mono">
-                        <button onclick="showToast('GitHub repo link placeholder')" class="btn-glow btn-glow-subtle px-2.5 py-1.5 rounded-lg inline-flex items-center gap-1.5 text-slate-600 dark:text-slate-400 hover:text-cyan-500">
-                            <i data-lucide="github" class="w-3.5 h-3.5"></i>
-                            <span>GitHub</span>
-                        </button>
-                        <button onclick="showToast('Live Demo link placeholder')" class="btn-glow btn-glow-subtle px-2.5 py-1.5 rounded-lg inline-flex items-center gap-1.5 text-cyan-600 dark:text-cyan-400 hover:underline">
-                            <span>Live Demo</span>
-                            <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
-                        </button>
+                    <div class="p-5 space-y-3 flex-1">
+                        <h3 class="text-lg font-bold text-slate-900 dark:text-white">Two-Stage BJT Audio Amplifier</h3>
+                        <p class="text-sm text-slate-600 dark:text-slate-400">A buffered common-emitter amplifier that drives an 8 Ω speaker through a matching transformer. Measured gain: 11.4 V/V.</p>
+                        <div class="flex flex-wrap gap-1.5 pt-1"><span class="px-2 py-0.5 rounded text-[11px] font-mono bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-300">LTspice</span><span class="px-2 py-0.5 rounded text-[11px] font-mono bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-300">BJT Biasing</span><span class="px-2 py-0.5 rounded text-[11px] font-mono bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-300">Oscilloscope</span><span class="px-2 py-0.5 rounded text-[11px] font-mono bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-300">Impedance Matching</span></div>
+                    </div>
+                    <div class="px-5 py-3.5 border-t border-slate-200/70 dark:border-slate-800/80 text-xs font-mono">
+                        <a href="#project-audio-amplifier" aria-label="Details: Two-Stage BJT Audio Amplifier" class="btn-glow btn-glow-subtle px-2.5 py-1.5 rounded-lg inline-flex items-center gap-1.5 text-cyan-700 dark:text-cyan-400"><span>Details</span><i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></a>
                     </div>
                 </article>
 
-                <!-- Project Card 4 (Hardware / PCB) -->
-                <article class="project-card group rounded-2xl bg-white dark:bg-slateCard/70 border border-dashed border-slate-300 dark:border-slate-800 hover:border-cyan-500/50 overflow-hidden flex flex-col justify-between transition-all duration-300 hover:-translate-y-1" data-category="pcb">
-                    <div>
-                        <div class="h-44 bg-slate-900 relative overflow-hidden flex flex-col items-center justify-center p-4 border-b border-slate-800">
-                            <div class="absolute inset-0 bg-grid-pattern opacity-40"></div>
-                            <i data-lucide="zap" class="w-10 h-10 text-emerald-400/70 mb-2 relative z-10 group-hover:scale-110 transition-transform"></i>
-                            <span class="font-mono text-[11px] text-slate-400 relative z-10">[Power Stage / BMS Photo Slot]</span>
-                            <span class="absolute top-3 left-3 font-mono text-[10px] px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-300 border border-cyan-500/30">HARDWARE / PCB</span>
-                            <span class="absolute top-3 right-3 font-mono text-[10px] text-slate-400">PROJ_04</span>
-                        </div>
-
-                        <div class="p-5 space-y-3">
-                            <h3 class="text-lg font-bold text-slate-900 dark:text-white group-hover:text-cyan-500 transition-colors">
-                                Battery Management / Power Distribution Module
-                            </h3>
-                            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 line-clamp-2">
-                                [2-Line Description Slot]: High-efficiency synchronous buck regulator and over-current protection board with I2C power monitoring.
-                            </p>
-                            <div class="flex flex-wrap gap-1.5 pt-1">
-                                <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-300">KiCad</span>
-                                <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-300">LTspice</span>
-                                <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-300">Power Electronics</span>
-                            </div>
-                        </div>
+                <article class="project-card group rounded-2xl bg-white dark:bg-slateCard/70 border border-slate-200 dark:border-slate-800 hover:border-cyan-500/50 overflow-hidden flex flex-col transition-all duration-300 hover:-translate-y-1" data-category="analog">
+                    <div class="h-44 bg-slate-900 relative overflow-hidden flex items-center justify-center border-b border-slate-800">
+                            <img src="assets/psu-breadboard.webp" alt="Breadboard build of the dual-rail power supply" width="1150" height="1300" loading="lazy" class="absolute inset-0 w-full h-full object-cover">
+                            <span class="absolute top-3 left-3 z-10 font-mono text-[10px] px-2 py-0.5 rounded bg-slate-950/85 text-cyan-300 border border-cyan-500/40">POWER</span>
                     </div>
-
-                    <div class="px-5 py-3.5 border-t border-slate-200/70 dark:border-slate-800/80 flex items-center justify-between text-xs font-mono">
-                        <button onclick="showToast('GitHub repo link placeholder')" class="btn-glow btn-glow-subtle px-2.5 py-1.5 rounded-lg inline-flex items-center gap-1.5 text-slate-600 dark:text-slate-400 hover:text-cyan-500">
-                            <i data-lucide="github" class="w-3.5 h-3.5"></i>
-                            <span>Gerbers / BOM</span>
-                        </button>
-                        <button onclick="showToast('Schematics link placeholder')" class="btn-glow btn-glow-subtle px-2.5 py-1.5 rounded-lg inline-flex items-center gap-1.5 text-cyan-600 dark:text-cyan-400 hover:underline">
-                            <span>Schematics</span>
-                            <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
-                        </button>
+                    <div class="p-5 space-y-3 flex-1">
+                        <h3 class="text-lg font-bold text-slate-900 dark:text-white">±10 V Dual-Rail Power Supply</h3>
+                        <p class="text-sm text-slate-600 dark:text-slate-400">A 120 V AC to ±10 V DC linear supply. Both rails averaged within 1% of target under load.</p>
+                        <div class="flex flex-wrap gap-1.5 pt-1"><span class="px-2 py-0.5 rounded text-[11px] font-mono bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-300">LTspice</span><span class="px-2 py-0.5 rounded text-[11px] font-mono bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-300">Rectifiers</span><span class="px-2 py-0.5 rounded text-[11px] font-mono bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-300">Zener Regulation</span><span class="px-2 py-0.5 rounded text-[11px] font-mono bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-300">Power</span></div>
+                    </div>
+                    <div class="px-5 py-3.5 border-t border-slate-200/70 dark:border-slate-800/80 text-xs font-mono">
+                        <a href="#project-power-supply" aria-label="Details: ±10 V Dual-Rail Power Supply" class="btn-glow btn-glow-subtle px-2.5 py-1.5 rounded-lg inline-flex items-center gap-1.5 text-cyan-700 dark:text-cyan-400"><span>Details</span><i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></a>
                     </div>
                 </article>
 
-                <!-- Project Card 5 (FPGA / HDL) -->
-                <article class="project-card group rounded-2xl bg-white dark:bg-slateCard/70 border border-dashed border-slate-300 dark:border-slate-800 hover:border-emerald-500/50 overflow-hidden flex flex-col justify-between transition-all duration-300 hover:-translate-y-1" data-category="fpga">
-                    <div>
-                        <div class="h-44 bg-slate-900 relative overflow-hidden flex flex-col items-center justify-center p-4 border-b border-slate-800">
+                <article class="project-card group rounded-2xl bg-white dark:bg-slateCard/70 border border-slate-200 dark:border-slate-800 hover:border-cyan-500/50 overflow-hidden flex flex-col transition-all duration-300 hover:-translate-y-1" data-category="pcb">
+                    <div class="h-44 bg-slate-900 relative overflow-hidden flex items-center justify-center border-b border-slate-800">
                             <div class="absolute inset-0 bg-grid-pattern opacity-40"></div>
-                            <i data-lucide="radio" class="w-10 h-10 text-emerald-400/70 mb-2 relative z-10 group-hover:scale-110 transition-transform"></i>
-                            <span class="font-mono text-[11px] text-slate-400 relative z-10">[DSP / Audio / Video FPGA Slot]</span>
-                            <span class="absolute top-3 left-3 font-mono text-[10px] px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">FPGA / HDL</span>
-                            <span class="absolute top-3 right-3 font-mono text-[10px] text-slate-400">PROJ_05</span>
-                        </div>
-
-                        <div class="p-5 space-y-3">
-                            <h3 class="text-lg font-bold text-slate-900 dark:text-white group-hover:text-emerald-500 transition-colors">
-                                Hardware-Accelerated Digital Signal Filter
-                            </h3>
-                            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 line-clamp-2">
-                                [2-Line Description Slot]: Low-latency FIR/FFT signal processing pipeline implemented on FPGA fabric with VGA/HDMI spectrum output.
-                            </p>
-                            <div class="flex flex-wrap gap-1.5 pt-1">
-                                <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-300">VHDL</span>
-                                <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-300">MATLAB</span>
-                                <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-300">DSP</span>
-                            </div>
-                        </div>
+                            <i data-lucide="lock" class="w-12 h-12 text-cyan-400/80 relative z-10"></i>
+                            <span class="absolute top-3 left-3 z-10 font-mono text-[10px] px-2 py-0.5 rounded bg-slate-950/85 text-cyan-300 border border-cyan-500/40">PCB / EMBEDDED</span>
                     </div>
-
-                    <div class="px-5 py-3.5 border-t border-slate-200/70 dark:border-slate-800/80 flex items-center justify-between text-xs font-mono">
-                        <button onclick="showToast('GitHub repo link placeholder')" class="btn-glow btn-glow-subtle px-2.5 py-1.5 rounded-lg inline-flex items-center gap-1.5 text-slate-600 dark:text-slate-400 hover:text-emerald-500">
-                            <i data-lucide="github" class="w-3.5 h-3.5"></i>
-                            <span>GitHub</span>
-                        </button>
-                        <button onclick="showToast('Demo video link placeholder')" class="btn-glow btn-glow-subtle px-2.5 py-1.5 rounded-lg inline-flex items-center gap-1.5 text-emerald-600 dark:text-emerald-400 hover:underline">
-                            <span>Demo Video</span>
-                            <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
-                        </button>
+                    <div class="p-5 space-y-3 flex-1">
+                        <h3 class="text-lg font-bold text-slate-900 dark:text-white">Automatic Door Lock PCB</h3>
+                        <p class="text-sm text-slate-600 dark:text-slate-400">A battery-powered 4-layer board with an ESP32-S3, custom battery management and ESD protection.</p>
+                        <div class="flex flex-wrap gap-1.5 pt-1"><span class="px-2 py-0.5 rounded text-[11px] font-mono bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-300">Altium Designer</span><span class="px-2 py-0.5 rounded text-[11px] font-mono bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-300">ESP32-S3</span><span class="px-2 py-0.5 rounded text-[11px] font-mono bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-300">4-Layer PCB</span><span class="px-2 py-0.5 rounded text-[11px] font-mono bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-300">C/C++</span></div>
+                    </div>
+                    <div class="px-5 py-3.5 border-t border-slate-200/70 dark:border-slate-800/80 text-xs font-mono">
+                        <a href="#project-door-lock" aria-label="Details: Automatic Door Lock PCB" class="btn-glow btn-glow-subtle px-2.5 py-1.5 rounded-lg inline-flex items-center gap-1.5 text-cyan-700 dark:text-cyan-400"><span>Details</span><i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></a>
                     </div>
                 </article>
 
-                <!-- Project Card 6 (Software / RTOS) -->
-                <article class="project-card group rounded-2xl bg-white dark:bg-slateCard/70 border border-dashed border-slate-300 dark:border-slate-800 hover:border-cyan-500/50 overflow-hidden flex flex-col justify-between transition-all duration-300 hover:-translate-y-1" data-category="software">
-                    <div>
-                        <div class="h-44 bg-slate-900 relative overflow-hidden flex flex-col items-center justify-center p-4 border-b border-slate-800">
+                <article class="project-card group rounded-2xl bg-white dark:bg-slateCard/70 border border-slate-200 dark:border-slate-800 hover:border-cyan-500/50 overflow-hidden flex flex-col transition-all duration-300 hover:-translate-y-1" data-category="pcb">
+                    <div class="h-44 bg-slate-900 relative overflow-hidden flex items-center justify-center border-b border-slate-800">
                             <div class="absolute inset-0 bg-grid-pattern opacity-40"></div>
-                            <i data-lucide="bot" class="w-10 h-10 text-cyan-400/70 mb-2 relative z-10 group-hover:scale-110 transition-transform"></i>
-                            <span class="font-mono text-[11px] text-slate-400 relative z-10">[Autonomous System / Firmware Slot]</span>
-                            <span class="absolute top-3 left-3 font-mono text-[10px] px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-300 border border-cyan-500/30">SOFTWARE</span>
-                            <span class="absolute top-3 right-3 font-mono text-[10px] text-slate-400">PROJ_06</span>
-                        </div>
-
-                        <div class="p-5 space-y-3">
-                            <h3 class="text-lg font-bold text-slate-900 dark:text-white group-hover:text-cyan-500 transition-colors">
-                                FreeRTOS Autonomous Rover Navigation Stack
-                            </h3>
-                            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 line-clamp-2">
-                                [2-Line Description Slot]: Multi-threaded RTOS firmware managing PID motor control, ultrasonic/LiDAR obstacle avoidance, and Wi-Fi telemetry.
-                            </p>
-                            <div class="flex flex-wrap gap-1.5 pt-1">
-                                <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-300">FreeRTOS</span>
-                                <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-300">C++</span>
-                                <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-300">ESP32</span>
-                            </div>
-                        </div>
+                            <i data-lucide="circuit-board" class="w-12 h-12 text-cyan-400/80 relative z-10"></i>
+                            <span class="absolute top-3 left-3 z-10 font-mono text-[10px] px-2 py-0.5 rounded bg-slate-950/85 text-cyan-300 border border-cyan-500/40">PCB / POWER</span>
                     </div>
+                    <div class="p-5 space-y-3 flex-1">
+                        <h3 class="text-lg font-bold text-slate-900 dark:text-white">5 V to 3.3 V LDO Regulator Board</h3>
+                        <p class="text-sm text-slate-600 dark:text-slate-400">A regulator board designed in Altium for the ARVP robotics team, from stackup to Gerber X2 files.</p>
+                        <div class="flex flex-wrap gap-1.5 pt-1"><span class="px-2 py-0.5 rounded text-[11px] font-mono bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-300">Altium Designer</span><span class="px-2 py-0.5 rounded text-[11px] font-mono bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-300">PCB Layout</span><span class="px-2 py-0.5 rounded text-[11px] font-mono bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-300">Power</span><span class="px-2 py-0.5 rounded text-[11px] font-mono bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-300">Soldering</span></div>
+                    </div>
+                    <div class="px-5 py-3.5 border-t border-slate-200/70 dark:border-slate-800/80 text-xs font-mono">
+                        <a href="#project-ldo-board" aria-label="Details: 5 V to 3.3 V LDO Regulator Board" class="btn-glow btn-glow-subtle px-2.5 py-1.5 rounded-lg inline-flex items-center gap-1.5 text-cyan-700 dark:text-cyan-400"><span>Details</span><i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></a>
+                    </div>
+                </article>
 
-                    <div class="px-5 py-3.5 border-t border-slate-200/70 dark:border-slate-800/80 flex items-center justify-between text-xs font-mono">
-                        <button onclick="showToast('GitHub repo link placeholder')" class="btn-glow btn-glow-subtle px-2.5 py-1.5 rounded-lg inline-flex items-center gap-1.5 text-slate-600 dark:text-slate-400 hover:text-cyan-500">
-                            <i data-lucide="github" class="w-3.5 h-3.5"></i>
-                            <span>GitHub</span>
-                        </button>
-                        <button onclick="showToast('Documentation link placeholder')" class="btn-glow btn-glow-subtle px-2.5 py-1.5 rounded-lg inline-flex items-center gap-1.5 text-cyan-600 dark:text-cyan-400 hover:underline">
-                            <span>Write-up</span>
-                            <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
-                        </button>
+                <article class="project-card group rounded-2xl bg-white dark:bg-slateCard/70 border border-slate-200 dark:border-slate-800 hover:border-cyan-500/50 overflow-hidden flex flex-col transition-all duration-300 hover:-translate-y-1" data-category="embedded">
+                    <div class="h-44 bg-slate-900 relative overflow-hidden flex items-center justify-center border-b border-slate-800">
+                            <div class="absolute inset-0 bg-grid-pattern opacity-40"></div>
+                            <i data-lucide="calculator" class="w-12 h-12 text-cyan-400/80 relative z-10"></i>
+                            <span class="absolute top-3 left-3 z-10 font-mono text-[10px] px-2 py-0.5 rounded bg-slate-950/85 text-cyan-300 border border-cyan-500/40">EMBEDDED</span>
+                    </div>
+                    <div class="p-5 space-y-3 flex-1">
+                        <h3 class="text-lg font-bold text-slate-900 dark:text-white">Raspberry Pi Calculator</h3>
+                        <p class="text-sm text-slate-600 dark:text-slate-400">A push-button calculator in C/C++ with an LCD display and software debouncing.</p>
+                        <div class="flex flex-wrap gap-1.5 pt-1"><span class="px-2 py-0.5 rounded text-[11px] font-mono bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-300">C/C++</span><span class="px-2 py-0.5 rounded text-[11px] font-mono bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-300">Raspberry Pi</span><span class="px-2 py-0.5 rounded text-[11px] font-mono bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-300">LCD</span><span class="px-2 py-0.5 rounded text-[11px] font-mono bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-300">Git</span></div>
+                    </div>
+                    <div class="px-5 py-3.5 border-t border-slate-200/70 dark:border-slate-800/80 text-xs font-mono">
+                        <a href="#project-pi-calculator" aria-label="Details: Raspberry Pi Calculator" class="btn-glow btn-glow-subtle px-2.5 py-1.5 rounded-lg inline-flex items-center gap-1.5 text-cyan-700 dark:text-cyan-400"><span>Details</span><i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></a>
+                    </div>
+                </article>
+
+                <article class="project-card group rounded-2xl bg-white dark:bg-slateCard/70 border border-slate-200 dark:border-slate-800 hover:border-cyan-500/50 overflow-hidden flex flex-col transition-all duration-300 hover:-translate-y-1" data-category="mechanical">
+                    <div class="h-44 bg-slate-900 relative overflow-hidden flex items-center justify-center border-b border-slate-800">
+                            <div class="absolute inset-0 bg-grid-pattern opacity-40"></div>
+                            <i data-lucide="wrench" class="w-12 h-12 text-cyan-400/80 relative z-10"></i>
+                            <span class="absolute top-3 left-3 z-10 font-mono text-[10px] px-2 py-0.5 rounded bg-slate-950/85 text-cyan-300 border border-cyan-500/40">MECHANICAL</span>
+                    </div>
+                    <div class="p-5 space-y-3 flex-1">
+                        <h3 class="text-lg font-bold text-slate-900 dark:text-white">Red Bull Soapbox Race Cart</h3>
+                        <p class="text-sm text-slate-600 dark:text-slate-400">A cart modelled in OnShape and built from welded sheet metal. It reached 37 km/h.</p>
+                        <div class="flex flex-wrap gap-1.5 pt-1"><span class="px-2 py-0.5 rounded text-[11px] font-mono bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-300">OnShape</span><span class="px-2 py-0.5 rounded text-[11px] font-mono bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-300">Welding</span><span class="px-2 py-0.5 rounded text-[11px] font-mono bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-300">Fabrication</span></div>
+                    </div>
+                    <div class="px-5 py-3.5 border-t border-slate-200/70 dark:border-slate-800/80 text-xs font-mono">
+                        <a href="#project-soapbox-cart" aria-label="Details: Red Bull Soapbox Race Cart" class="btn-glow btn-glow-subtle px-2.5 py-1.5 rounded-lg inline-flex items-center gap-1.5 text-cyan-700 dark:text-cyan-400"><span>Details</span><i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></a>
                     </div>
                 </article>
 
@@ -947,14 +801,14 @@
                     </div>
 
                     <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400 leading-relaxed">
-                        Whether you have an internship opportunity, a hardware/embedded project collaboration, or just want to chat about ECE, feel free to reach out.
+                        I'm looking for a hardware co-op starting May 2027. Send me an email about roles or projects.
                     </p>
 
                     <!-- Copy Email Box -->
                     <div class="p-4 rounded-2xl bg-white dark:bg-slateCard/70 border border-slate-200 dark:border-slate-800 space-y-2">
-                        <span class="text-[11px] font-mono text-slate-400 uppercase">Direct Email (Placeholder)</span>
+                        <span class="text-[11px] font-mono text-slate-400 uppercase">Email</span>
                         <div class="flex items-center justify-between gap-2">
-                            <code id="email-address" class="text-xs sm:text-sm font-mono text-cyan-600 dark:text-cyan-400 truncate">dhavanil.patel@example.com</code>
+                            <code id="email-address" class="text-xs sm:text-sm font-mono text-cyan-600 dark:text-cyan-400 truncate">dhavanil@ualberta.ca</code>
                             <button onclick="copyEmail()" class="btn-glow inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800 hover:bg-cyan-500 hover:text-slate-950 text-slate-700 dark:text-slate-200 shrink-0">
                                 <i data-lucide="copy" class="w-3.5 h-3.5"></i>
                                 <span id="copy-label">Copy</span>
@@ -964,33 +818,24 @@
 
                     <!-- Social Links List -->
                     <div class="grid grid-cols-2 gap-3 pt-1">
-                        <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="btn-glow p-3.5 rounded-xl bg-white dark:bg-slateCard/70 border border-slate-200 dark:border-slate-800 hover:border-cyan-500/40 flex items-center gap-3 text-sm font-medium">
+                        <a href="https://github.com/dhavanilp" target="_blank" rel="noopener noreferrer" class="btn-glow p-3.5 rounded-xl bg-white dark:bg-slateCard/70 border border-slate-200 dark:border-slate-800 hover:border-cyan-500/40 flex items-center gap-3 text-sm font-medium">
                             <i data-lucide="github" class="w-4 h-4 text-cyan-500"></i>
                             <span>GitHub</span>
                         </a>
-                        <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="btn-glow p-3.5 rounded-xl bg-white dark:bg-slateCard/70 border border-slate-200 dark:border-slate-800 hover:border-cyan-500/40 flex items-center gap-3 text-sm font-medium">
+                        <a href="https://www.linkedin.com/in/dhavanil-patel-a604a6277" target="_blank" rel="noopener noreferrer" class="btn-glow p-3.5 rounded-xl bg-white dark:bg-slateCard/70 border border-slate-200 dark:border-slate-800 hover:border-cyan-500/40 flex items-center gap-3 text-sm font-medium">
                             <i data-lucide="linkedin" class="w-4 h-4 text-cyan-500"></i>
                             <span>LinkedIn</span>
                         </a>
                     </div>
                 </div>
 
-                <!-- Right Column: Message Form Skeleton -->
+                <!-- Right Column: Message Form (opens the visitor's email app) -->
                 <div class="lg:col-span-7">
-                    <form onsubmit="handleFormSubmit(event)" class="p-6 sm:p-8 rounded-2xl bg-white dark:bg-slateCard/70 border border-dashed border-slate-300 dark:border-slate-800 space-y-5">
-                        <div class="flex items-center justify-between">
-                            <span class="font-mono text-xs text-cyan-500 uppercase">[CONTACT_FORM_SKELETON]</span>
-                            <span class="font-mono text-[11px] text-slate-400">Formspree / EmailJS Ready</span>
-                        </div>
-
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <form onsubmit="handleFormSubmit(event)" class="p-6 sm:p-8 rounded-2xl bg-white dark:bg-slateCard/70 border border-slate-200 dark:border-slate-800 space-y-5">
+                        <div>
                             <div>
                                 <label for="name" class="block text-xs font-mono uppercase text-slate-500 dark:text-slate-400 mb-1.5">Name</label>
                                 <input type="text" id="name" required placeholder="Jane Doe" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 text-sm focus:outline-none focus:border-cyan-500 transition-colors">
-                            </div>
-                            <div>
-                                <label for="email" class="block text-xs font-mono uppercase text-slate-500 dark:text-slate-400 mb-1.5">Email</label>
-                                <input type="email" id="email" required placeholder="jane@company.com" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 text-sm focus:outline-none focus:border-cyan-500 transition-colors">
                             </div>
                         </div>
 
@@ -1001,7 +846,7 @@
 
                         <button type="submit" class="btn-glow btn-glow-solid w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl font-medium text-sm bg-cyan-500 hover:bg-cyan-400 text-slate-950 shadow-lg shadow-cyan-500/20">
                             <i data-lucide="send" class="w-4 h-4"></i>
-                            <span>Send Message (Demo)</span>
+                            <span>Write Email</span>
                         </button>
                     </form>
                 </div>
@@ -1019,10 +864,119 @@
                 <span>Designed & Built by Dhavanil Patel</span>
             </div>
             <div>
-                <span>ECE Portfolio Skeleton • Built with Tailwind CSS</span>
+                <span>Edmonton, Alberta</span>
             </div>
         </div>
     </footer>
+
+    <!-- PROJECT DETAIL DIALOGS -->
+    <dialog id="project-riscv-cpu" aria-labelledby="title-riscv-cpu" class="project-dialog rounded-2xl p-0 bg-white dark:bg-slateCard text-slate-900 dark:text-slate-100 border border-slate-200 dark:border-slate-800">
+        <div class="p-6 sm:p-8 space-y-6">
+            <div class="flex items-start justify-between gap-4">
+                <div><h2 id="title-riscv-cpu" class="text-xl sm:text-2xl font-bold">RISC-V CPU in VHDL</h2><p class="text-sm text-slate-500 dark:text-slate-400 mt-1">ECE 410, Fall 2026. Team of two.</p></div>
+                <button type="button" data-close aria-label="Close" class="p-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:border-cyan-500 shrink-0"><i data-lucide="x" class="w-4 h-4"></i></button>
+            </div>
+            <div class="space-y-3 text-sm sm:text-base leading-relaxed text-slate-600 dark:text-slate-300"><p>We designed a single-cycle CPU and a multi-cycle CPU in VHDL, splitting the processor into a controller and a datapath.</p><p>The single-cycle version finishes every instruction in one long clock cycle. The multi-cycle version breaks an instruction into shorter steps, which lets hardware be reused between steps in exchange for a more complex controller.</p></div>
+                <div><svg viewBox="0 0 640 220" role="img" aria-label="Simplified CPU block diagram: a controller above a datapath of program counter, instruction memory, register file, ALU and data memory" class="w-full rounded-lg bg-slate-950" font-family="JetBrains Mono, monospace" font-size="12"><rect x="20" y="30" width="600" height="44" rx="6" fill="#10b98122" stroke="#10b981"/><text x="320.0" y="57" text-anchor="middle" fill="#e2e8f0">Controller</text><rect x="20" y="136" width="104" height="44" rx="6" fill="#06b6d422" stroke="#06b6d4"/><text x="72.0" y="163" text-anchor="middle" fill="#e2e8f0">PC</text><rect x="144" y="136" width="104" height="44" rx="6" fill="#06b6d422" stroke="#06b6d4"/><text x="196.0" y="163" text-anchor="middle" fill="#e2e8f0">Instr mem</text><rect x="268" y="136" width="104" height="44" rx="6" fill="#06b6d422" stroke="#06b6d4"/><text x="320.0" y="163" text-anchor="middle" fill="#e2e8f0">Registers</text><rect x="392" y="136" width="104" height="44" rx="6" fill="#06b6d422" stroke="#06b6d4"/><text x="444.0" y="163" text-anchor="middle" fill="#e2e8f0">ALU</text><rect x="516" y="136" width="104" height="44" rx="6" fill="#06b6d422" stroke="#06b6d4"/><text x="568.0" y="163" text-anchor="middle" fill="#e2e8f0">Data mem</text><path d="M124 158h20" stroke="#94a3b8"/><path d="M144 158l-6 -4v8z" fill="#94a3b8"/><path d="M248 158h20" stroke="#94a3b8"/><path d="M268 158l-6 -4v8z" fill="#94a3b8"/><path d="M372 158h20" stroke="#94a3b8"/><path d="M392 158l-6 -4v8z" fill="#94a3b8"/><path d="M496 158h20" stroke="#94a3b8"/><path d="M516 158l-6 -4v8z" fill="#94a3b8"/><path d="M72 74v62" stroke="#10b981" stroke-dasharray="4 4"/><path d="M196 74v62" stroke="#10b981" stroke-dasharray="4 4"/><path d="M320 74v62" stroke="#10b981" stroke-dasharray="4 4"/><path d="M444 74v62" stroke="#10b981" stroke-dasharray="4 4"/><path d="M568 74v62" stroke="#10b981" stroke-dasharray="4 4"/><text x="20" y="206" fill="#94a3b8">Simplified view: control signals dashed, data path solid</text></svg></div>
+            <div class="flex flex-wrap gap-1.5"><span class="px-2 py-0.5 rounded text-[11px] font-mono bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-300">VHDL</span><span class="px-2 py-0.5 rounded text-[11px] font-mono bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-300">RISC-V</span><span class="px-2 py-0.5 rounded text-[11px] font-mono bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-300">CPU Architecture</span></div>
+        </div>
+    </dialog>
+
+    <dialog id="project-serial-datapath" aria-labelledby="title-serial-datapath" class="project-dialog rounded-2xl p-0 bg-white dark:bg-slateCard text-slate-900 dark:text-slate-100 border border-slate-200 dark:border-slate-800">
+        <div class="p-6 sm:p-8 space-y-6">
+            <div class="flex items-start justify-between gap-4">
+                <div><h2 id="title-serial-datapath" class="text-xl sm:text-2xl font-bold">45 nm CMOS Serial Datapath</h2><p class="text-sm text-slate-500 dark:text-slate-400 mt-1">ECE 304, Fall 2026. Team of two.</p></div>
+                <button type="button" data-close aria-label="Close" class="p-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:border-cyan-500 shrink-0"><i data-lucide="x" class="w-4 h-4"></i></button>
+            </div>
+            <div class="space-y-3 text-sm sm:text-base leading-relaxed text-slate-600 dark:text-slate-300"><p>We sized every gate from individual transistors: NAND, NOR, inverter, a 4:1 multiplexer and a true single-phase clock (TSPC) flip-flop. Those cells became a thermometer-to-binary encoder and a 2-bit parallel-load shift register.</p><p>The final system runs two encoder and shift register channels into the multiplexer. A 140 ns transient simulation confirmed parallel load, serial shift and channel select at the output.</p><p>We characterized the flip-flop across five process corners and from 0 to 70 °C. The slow-NMOS, fast-PMOS corner had a faster rising output than the opposite corner, which suggests that PMOS strength has the larger effect on that delay.</p></div>
+                <table class="w-full text-sm text-left"><caption class="text-left font-bold text-slate-900 dark:text-white pb-2">Simulated results</caption><tbody><tr class="border-t border-slate-200 dark:border-slate-800"><th scope="row" class="py-2 pr-4 font-normal text-slate-600 dark:text-slate-400">Flip-flop delay, typical corner, 27 °C</th><td class="py-2 font-mono text-xs sm:text-sm">68.1 ps rising, 87.9 ps falling</td></tr><tr class="border-t border-slate-200 dark:border-slate-800"><th scope="row" class="py-2 pr-4 font-normal text-slate-600 dark:text-slate-400">Fastest corner (FF)</th><td class="py-2 font-mono text-xs sm:text-sm">57.8 ps rising, 74.2 ps falling</td></tr><tr class="border-t border-slate-200 dark:border-slate-800"><th scope="row" class="py-2 pr-4 font-normal text-slate-600 dark:text-slate-400">Slowest corner (SS)</th><td class="py-2 font-mono text-xs sm:text-sm">81.7 ps rising, 107.8 ps falling</td></tr><tr class="border-t border-slate-200 dark:border-slate-800"><th scope="row" class="py-2 pr-4 font-normal text-slate-600 dark:text-slate-400">Average flip-flop power</th><td class="py-2 font-mono text-xs sm:text-sm">865 nW at 1.0 V, 100 MHz</td></tr><tr class="border-t border-slate-200 dark:border-slate-800"><th scope="row" class="py-2 pr-4 font-normal text-slate-600 dark:text-slate-400">4:1 mux delay</th><td class="py-2 font-mono text-xs sm:text-sm">30 to 52 ps</td></tr></tbody></table>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                    <figure><a href="assets/tspc-schematic.webp" target="_blank" rel="noopener"><img src="assets/tspc-schematic.webp" alt="TSPC flip-flop schematic" width="1400" height="714" loading="lazy" class="w-full h-56 object-contain rounded-lg bg-slate-950 border border-slate-200 dark:border-slate-800"></a><figcaption class="text-xs text-slate-500 dark:text-slate-400 mt-2">TSPC flip-flop schematic</figcaption></figure>
+                    <figure><a href="assets/serial-link-waveforms.webp" target="_blank" rel="noopener"><img src="assets/serial-link-waveforms.webp" alt="Full-system transient simulation over 140 ns" width="1400" height="631" loading="lazy" class="w-full h-56 object-contain rounded-lg bg-slate-950 border border-slate-200 dark:border-slate-800"></a><figcaption class="text-xs text-slate-500 dark:text-slate-400 mt-2">Full-system transient simulation over 140 ns</figcaption></figure>
+                    <figure><a href="assets/tspc-temperature.webp" target="_blank" rel="noopener"><img src="assets/tspc-temperature.webp" alt="Flip-flop output rising edge at 0, 27 and 70 °C" width="987" height="430" loading="lazy" class="w-full h-56 object-contain rounded-lg bg-slate-950 border border-slate-200 dark:border-slate-800"></a><figcaption class="text-xs text-slate-500 dark:text-slate-400 mt-2">Flip-flop output rising edge at 0, 27 and 70 °C</figcaption></figure>
+                    <figure><a href="assets/tspc-power-sweep.webp" target="_blank" rel="noopener"><img src="assets/tspc-power-sweep.webp" alt="Average power in µW against supply voltage, one curve per clock frequency" width="850" height="930" loading="lazy" class="w-full h-56 object-contain rounded-lg bg-slate-950 border border-slate-200 dark:border-slate-800"></a><figcaption class="text-xs text-slate-500 dark:text-slate-400 mt-2">Average power in µW against supply voltage, one curve per clock frequency</figcaption></figure>
+                </div>
+            <div class="flex flex-wrap gap-1.5"><span class="px-2 py-0.5 rounded text-[11px] font-mono bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-300">Cadence Virtuoso</span><span class="px-2 py-0.5 rounded text-[11px] font-mono bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-300">45 nm CMOS</span><span class="px-2 py-0.5 rounded text-[11px] font-mono bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-300">Process Corners</span><span class="px-2 py-0.5 rounded text-[11px] font-mono bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-300">TSPC</span></div>
+        </div>
+    </dialog>
+
+    <dialog id="project-audio-amplifier" aria-labelledby="title-audio-amplifier" class="project-dialog rounded-2xl p-0 bg-white dark:bg-slateCard text-slate-900 dark:text-slate-100 border border-slate-200 dark:border-slate-800">
+        <div class="p-6 sm:p-8 space-y-6">
+            <div class="flex items-start justify-between gap-4">
+                <div><h2 id="title-audio-amplifier" class="text-xl sm:text-2xl font-bold">Two-Stage BJT Audio Amplifier</h2><p class="text-sm text-slate-500 dark:text-slate-400 mt-1">ECE 302, Fall 2025. Team of two.</p></div>
+                <button type="button" data-close aria-label="Close" class="p-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:border-cyan-500 shrink-0"><i data-lucide="x" class="w-4 h-4"></i></button>
+            </div>
+            <div class="space-y-3 text-sm sm:text-base leading-relaxed text-slate-600 dark:text-slate-300"><p>The target was a gain of 11 V/V ± 5%, at least 10 kΩ input resistance and a clean 10 Vpp output. A common-collector input stage buffers the source, and a common-emitter output stage supplies the gain.</p><p>We designed each stage in LTspice, built it on a breadboard, then measured gain and impedance with an oscilloscope and multimeter. Some resistances differed from simulation, so we adjusted resistor values on the bench until the circuit met its targets.</p><p>A 1200:8 Ω transformer makes the speaker look like a load the output stage can drive. The amplifier runs from the ±10 V supply we built earlier in the course.</p></div>
+                <table class="w-full text-sm text-left"><caption class="text-left font-bold text-slate-900 dark:text-white pb-2">Measured results</caption><tbody><tr class="border-t border-slate-200 dark:border-slate-800"><th scope="row" class="py-2 pr-4 font-normal text-slate-600 dark:text-slate-400">Output stage gain</th><td class="py-2 font-mono text-xs sm:text-sm">11.4 V/V (target 11 ± 5%)</td></tr><tr class="border-t border-slate-200 dark:border-slate-800"><th scope="row" class="py-2 pr-4 font-normal text-slate-600 dark:text-slate-400">Input stage gain</th><td class="py-2 font-mono text-xs sm:text-sm">0.92 V/V</td></tr><tr class="border-t border-slate-200 dark:border-slate-800"><th scope="row" class="py-2 pr-4 font-normal text-slate-600 dark:text-slate-400">Two-stage input resistance</th><td class="py-2 font-mono text-xs sm:text-sm">20 kΩ (target above 10 kΩ)</td></tr><tr class="border-t border-slate-200 dark:border-slate-800"><th scope="row" class="py-2 pr-4 font-normal text-slate-600 dark:text-slate-400">Output swing before clipping</th><td class="py-2 font-mono text-xs sm:text-sm">about 12 Vpp (target 10 Vpp)</td></tr></tbody></table>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                    <figure><a href="assets/amp-schematic.webp" target="_blank" rel="noopener"><img src="assets/amp-schematic.webp" alt="LTspice schematic of the coupled two-stage amplifier" width="1121" height="645" loading="lazy" class="w-full h-56 object-contain rounded-lg bg-slate-950 border border-slate-200 dark:border-slate-800"></a><figcaption class="text-xs text-slate-500 dark:text-slate-400 mt-2">LTspice schematic of the coupled two-stage amplifier</figcaption></figure>
+                    <figure><a href="assets/amp-breadboard.webp" target="_blank" rel="noopener"><img src="assets/amp-breadboard.webp" alt="Breadboard build with transformer and speaker" width="697" height="714" loading="lazy" class="w-full h-56 object-contain rounded-lg bg-slate-950 border border-slate-200 dark:border-slate-800"></a><figcaption class="text-xs text-slate-500 dark:text-slate-400 mt-2">Breadboard build with transformer and speaker</figcaption></figure>
+                    <figure><a href="assets/amp-scope.webp" target="_blank" rel="noopener"><img src="assets/amp-scope.webp" alt="Output stage at the onset of clipping, 12.3 Vpp at 2 kHz" width="860" height="600" loading="lazy" class="w-full h-56 object-contain rounded-lg bg-slate-950 border border-slate-200 dark:border-slate-800"></a><figcaption class="text-xs text-slate-500 dark:text-slate-400 mt-2">Output stage at the onset of clipping, 12.3 Vpp at 2 kHz</figcaption></figure>
+                </div>
+            <div class="flex flex-wrap gap-1.5"><span class="px-2 py-0.5 rounded text-[11px] font-mono bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-300">LTspice</span><span class="px-2 py-0.5 rounded text-[11px] font-mono bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-300">BJT Biasing</span><span class="px-2 py-0.5 rounded text-[11px] font-mono bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-300">Oscilloscope</span><span class="px-2 py-0.5 rounded text-[11px] font-mono bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-300">Impedance Matching</span></div>
+        </div>
+    </dialog>
+
+    <dialog id="project-power-supply" aria-labelledby="title-power-supply" class="project-dialog rounded-2xl p-0 bg-white dark:bg-slateCard text-slate-900 dark:text-slate-100 border border-slate-200 dark:border-slate-800">
+        <div class="p-6 sm:p-8 space-y-6">
+            <div class="flex items-start justify-between gap-4">
+                <div><h2 id="title-power-supply" class="text-xl sm:text-2xl font-bold">±10 V Dual-Rail Power Supply</h2><p class="text-sm text-slate-500 dark:text-slate-400 mt-1">ECE 302, Fall 2025. Team of two.</p></div>
+                <button type="button" data-close aria-label="Close" class="p-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:border-cyan-500 shrink-0"><i data-lucide="x" class="w-4 h-4"></i></button>
+            </div>
+            <div class="space-y-3 text-sm sm:text-base leading-relaxed text-slate-600 dark:text-slate-300"><p>The supply takes a center-tapped transformer output through a bridge rectifier, 100 µF filter capacitors and Zener shunt regulators, and is designed to deliver 25 mA per rail.</p><p>The ballast resistor calculation came to 348 Ω. We used two 680 Ω resistors in parallel, 340 Ω, to stay within the parts in the lab kit.</p><p>The main limitation is the Zener stage. It only holds its voltage over a narrow current range, so the ballast value has to be close to exact.</p></div>
+                <table class="w-full text-sm text-left"><caption class="text-left font-bold text-slate-900 dark:text-white pb-2">Measured results</caption><tbody><tr class="border-t border-slate-200 dark:border-slate-800"><th scope="row" class="py-2 pr-4 font-normal text-slate-600 dark:text-slate-400">Positive rail average, loaded</th><td class="py-2 font-mono text-xs sm:text-sm">9.90 V (0.96% from target)</td></tr><tr class="border-t border-slate-200 dark:border-slate-800"><th scope="row" class="py-2 pr-4 font-normal text-slate-600 dark:text-slate-400">Negative rail average, loaded</th><td class="py-2 font-mono text-xs sm:text-sm">−10.06 V (0.6% from target)</td></tr><tr class="border-t border-slate-200 dark:border-slate-800"><th scope="row" class="py-2 pr-4 font-normal text-slate-600 dark:text-slate-400">Positive rail average, no load</th><td class="py-2 font-mono text-xs sm:text-sm">10.29 V</td></tr><tr class="border-t border-slate-200 dark:border-slate-800"><th scope="row" class="py-2 pr-4 font-normal text-slate-600 dark:text-slate-400">Negative rail average, no load</th><td class="py-2 font-mono text-xs sm:text-sm">−10.23 V</td></tr></tbody></table>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                    <figure><a href="assets/psu-schematic.webp" target="_blank" rel="noopener"><img src="assets/psu-schematic.webp" alt="LTspice schematic of the full supply with both loads" width="1073" height="379" loading="lazy" class="w-full h-56 object-contain rounded-lg bg-slate-950 border border-slate-200 dark:border-slate-800"></a><figcaption class="text-xs text-slate-500 dark:text-slate-400 mt-2">LTspice schematic of the full supply with both loads</figcaption></figure>
+                    <figure><a href="assets/psu-breadboard.webp" target="_blank" rel="noopener"><img src="assets/psu-breadboard.webp" alt="Breadboard build" width="1150" height="1300" loading="lazy" class="w-full h-56 object-contain rounded-lg bg-slate-950 border border-slate-200 dark:border-slate-800"></a><figcaption class="text-xs text-slate-500 dark:text-slate-400 mt-2">Breadboard build</figcaption></figure>
+                </div>
+            <div class="flex flex-wrap gap-1.5"><span class="px-2 py-0.5 rounded text-[11px] font-mono bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-300">LTspice</span><span class="px-2 py-0.5 rounded text-[11px] font-mono bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-300">Rectifiers</span><span class="px-2 py-0.5 rounded text-[11px] font-mono bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-300">Zener Regulation</span><span class="px-2 py-0.5 rounded text-[11px] font-mono bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-300">Power</span></div>
+        </div>
+    </dialog>
+
+    <dialog id="project-door-lock" aria-labelledby="title-door-lock" class="project-dialog rounded-2xl p-0 bg-white dark:bg-slateCard text-slate-900 dark:text-slate-100 border border-slate-200 dark:border-slate-800">
+        <div class="p-6 sm:p-8 space-y-6">
+            <div class="flex items-start justify-between gap-4">
+                <div><h2 id="title-door-lock" class="text-xl sm:text-2xl font-bold">Automatic Door Lock PCB</h2></div>
+                <button type="button" data-close aria-label="Close" class="p-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:border-cyan-500 shrink-0"><i data-lucide="x" class="w-4 h-4"></i></button>
+            </div>
+            <div class="space-y-3 text-sm sm:text-base leading-relaxed text-slate-600 dark:text-slate-300"><p>I designed a 4-layer board in Altium that combines an ESP32-S3 microcontroller with custom battery-management circuitry, so the lock can run from a battery.</p><p>Every external interface has ESD protection, designed to shield the microcontroller and peripherals from 10 V spikes.</p><p>I ran design rule checks and schematic verification so that the footprints and routing meet JLCPCB manufacturing tolerances.</p></div>
+            <div class="flex flex-wrap gap-1.5"><span class="px-2 py-0.5 rounded text-[11px] font-mono bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-300">Altium Designer</span><span class="px-2 py-0.5 rounded text-[11px] font-mono bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-300">ESP32-S3</span><span class="px-2 py-0.5 rounded text-[11px] font-mono bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-300">4-Layer PCB</span><span class="px-2 py-0.5 rounded text-[11px] font-mono bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-300">C/C++</span></div>
+        </div>
+    </dialog>
+
+    <dialog id="project-ldo-board" aria-labelledby="title-ldo-board" class="project-dialog rounded-2xl p-0 bg-white dark:bg-slateCard text-slate-900 dark:text-slate-100 border border-slate-200 dark:border-slate-800">
+        <div class="p-6 sm:p-8 space-y-6">
+            <div class="flex items-start justify-between gap-4">
+                <div><h2 id="title-ldo-board" class="text-xl sm:text-2xl font-bold">5 V to 3.3 V LDO Regulator Board</h2><p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Autonomous Robotic Vehicle Project (ARVP).</p></div>
+                <button type="button" data-close aria-label="Close" class="p-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:border-cyan-500 shrink-0"><i data-lucide="x" class="w-4 h-4"></i></button>
+            </div>
+            <div class="space-y-3 text-sm sm:text-base leading-relaxed text-slate-600 dark:text-slate-300"><p>This board converts a 5 V input to 3.3 V so that downstream components stay within their supply limits. I handled the layer stackup, trace routing and Gerber X2 outputs for manufacturing.</p><p>I also draw schematics for other team boards, and soldered and assembled a PCB used in the RoboSub 2025 vehicle.</p></div>
+            <div class="flex flex-wrap gap-1.5"><span class="px-2 py-0.5 rounded text-[11px] font-mono bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-300">Altium Designer</span><span class="px-2 py-0.5 rounded text-[11px] font-mono bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-300">PCB Layout</span><span class="px-2 py-0.5 rounded text-[11px] font-mono bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-300">Power</span><span class="px-2 py-0.5 rounded text-[11px] font-mono bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-300">Soldering</span></div>
+        </div>
+    </dialog>
+
+    <dialog id="project-pi-calculator" aria-labelledby="title-pi-calculator" class="project-dialog rounded-2xl p-0 bg-white dark:bg-slateCard text-slate-900 dark:text-slate-100 border border-slate-200 dark:border-slate-800">
+        <div class="p-6 sm:p-8 space-y-6">
+            <div class="flex items-start justify-between gap-4">
+                <div><h2 id="title-pi-calculator" class="text-xl sm:text-2xl font-bold">Raspberry Pi Calculator</h2></div>
+                <button type="button" data-close aria-label="Close" class="p-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:border-cyan-500 shrink-0"><i data-lucide="x" class="w-4 h-4"></i></button>
+            </div>
+            <div class="space-y-3 text-sm sm:text-base leading-relaxed text-slate-600 dark:text-slate-300"><p>A Raspberry Pi reads push buttons on a breadboard and drives an LCD that shows the calculation.</p><p>Mechanical buttons bounce, so one press can register several times. I wrote a debouncing algorithm in C/C++ that read inputs with 98% accuracy.</p></div>
+            <div class="flex flex-wrap gap-1.5"><span class="px-2 py-0.5 rounded text-[11px] font-mono bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-300">C/C++</span><span class="px-2 py-0.5 rounded text-[11px] font-mono bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-300">Raspberry Pi</span><span class="px-2 py-0.5 rounded text-[11px] font-mono bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-300">LCD</span><span class="px-2 py-0.5 rounded text-[11px] font-mono bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-300">Git</span></div>
+        </div>
+    </dialog>
+
+    <dialog id="project-soapbox-cart" aria-labelledby="title-soapbox-cart" class="project-dialog rounded-2xl p-0 bg-white dark:bg-slateCard text-slate-900 dark:text-slate-100 border border-slate-200 dark:border-slate-800">
+        <div class="p-6 sm:p-8 space-y-6">
+            <div class="flex items-start justify-between gap-4">
+                <div><h2 id="title-soapbox-cart" class="text-xl sm:text-2xl font-bold">Red Bull Soapbox Race Cart</h2></div>
+                <button type="button" data-close aria-label="Close" class="p-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:border-cyan-500 shrink-0"><i data-lucide="x" class="w-4 h-4"></i></button>
+            </div>
+            <div class="space-y-3 text-sm sm:text-base leading-relaxed text-slate-600 dark:text-slate-300"><p>I modelled the body in OnShape to reduce drag, and it came in 500 g lighter than the original concept.</p><p>I cut, welded and polished the sheet-metal frame.</p></div>
+                <table class="w-full text-sm text-left"><caption class="text-left font-bold text-slate-900 dark:text-white pb-2">Results</caption><tbody><tr class="border-t border-slate-200 dark:border-slate-800"><th scope="row" class="py-2 pr-4 font-normal text-slate-600 dark:text-slate-400">Top speed</th><td class="py-2 font-mono text-xs sm:text-sm">37 km/h</td></tr><tr class="border-t border-slate-200 dark:border-slate-800"><th scope="row" class="py-2 pr-4 font-normal text-slate-600 dark:text-slate-400">Frame load</th><td class="py-2 font-mono text-xs sm:text-sm">over 120 kg</td></tr><tr class="border-t border-slate-200 dark:border-slate-800"><th scope="row" class="py-2 pr-4 font-normal text-slate-600 dark:text-slate-400">Weight saved</th><td class="py-2 font-mono text-xs sm:text-sm">500 g</td></tr></tbody></table>
+            <div class="flex flex-wrap gap-1.5"><span class="px-2 py-0.5 rounded text-[11px] font-mono bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-300">OnShape</span><span class="px-2 py-0.5 rounded text-[11px] font-mono bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-300">Welding</span><span class="px-2 py-0.5 rounded text-[11px] font-mono bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-300">Fabrication</span></div>
+        </div>
+    </dialog>
 
     <!-- CUSTOM TOAST NOTIFICATION BOX (No alert() used) -->
     <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 pointer-events-none transition-all duration-300 max-w-sm bg-slate-900 text-white border border-cyan-500/40 px-4 py-3 rounded-xl shadow-2xl flex items-center gap-3 font-mono text-xs">
@@ -1043,7 +997,7 @@
         function toggleTheme() {
             htmlEl.classList.toggle('dark');
             const isDark = htmlEl.classList.contains('dark');
-            showToast(isDark ? 'Switched to Dark Engineering Theme' : 'Switched to Light Paper Theme');
+            showToast(isDark ? 'Dark theme on' : 'Light theme on');
         }
 
         themeBtn.addEventListener('click', toggleTheme);
@@ -1128,28 +1082,6 @@
             });
         }
 
-        // 5. Filterable Projects Logic
-        function filterProjects(category) {
-            const cards = document.querySelectorAll('.project-card');
-            const buttons = document.querySelectorAll('.proj-tab');
-
-            buttons.forEach(btn => {
-                if (btn.dataset.filter === category) {
-                    btn.className = 'proj-tab px-3.5 py-1.5 rounded-lg bg-cyan-500 text-slate-950 font-semibold transition-all';
-                } else {
-                    btn.className = 'proj-tab px-3.5 py-1.5 rounded-lg bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-slate-800 hover:border-cyan-500/40 transition-all';
-                }
-            });
-
-            cards.forEach(card => {
-                if (category === 'all' || card.dataset.category === category) {
-                    card.classList.remove('hidden');
-                } else {
-                    card.classList.add('hidden');
-                }
-            });
-        }
-
         // 6. Copy Email to Clipboard (Using textarea + execCommand for full iframe compatibility)
         function copyEmail() {
             const emailText = document.getElementById('email-address').innerText;
@@ -1168,12 +1100,12 @@
             }, 2000);
         }
 
-        // 7. Contact Form Skeleton Submit Handler
+        // 7. Contact Form: opens a pre-filled email
         function handleFormSubmit(e) {
             e.preventDefault();
-            const name = document.getElementById('name').value;
-            showToast(`Thanks ${name}! Form skeleton triggered — connect Formspree or EmailJS when ready.`);
-            e.target.reset();
+const name = document.getElementById('name').value;
+            const message = document.getElementById('message').value;
+            window.location.href = 'mailto:dhavanil@ualberta.ca?subject=' + encodeURIComponent('Portfolio message from ' + name) + '&body=' + encodeURIComponent(message + '\n\n' + name);
         }
 
         // 8. Custom Toast Helper
@@ -1215,6 +1147,24 @@
         }
 
         initButtonGlowEffects();
+
+        // 9. Project dialogs, linkable as #project-<id>
+        function openProjectFromHash() {
+            document.querySelectorAll('dialog[open]').forEach(d => { if ('#' + d.id !== location.hash) d.close(); });
+            if (!location.hash.startsWith('#project-')) return;
+            const dialog = document.getElementById(location.hash.slice(1));
+            if (dialog && !dialog.open) { dialog.showModal(); dialog.scrollTop = 0; }
+        }
+        document.querySelectorAll('dialog.project-dialog').forEach(dialog => {
+            dialog.addEventListener('click', e => {
+                if (e.target === dialog || e.target.closest('[data-close]')) dialog.close();
+            });
+            dialog.addEventListener('close', () => {
+                if (location.hash === '#' + dialog.id) history.replaceState(null, '', location.pathname + location.search);
+            });
+        });
+        window.addEventListener('hashchange', openProjectFromHash);
+        openProjectFromHash();
     </script>
 </body>
 </html>
