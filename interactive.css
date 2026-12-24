@@ -135,3 +135,7 @@ html:not(.dark) #spotlight.on { opacity: .5; }
 
 @media (max-width: 360px) { .cpu-blocks div { font-size: 9px; } }
 @media print { .reveal { opacity: 1; translate: none; } #to-top, #spotlight { display: none; } }
+
+/* Keep the footer text clear of the back-to-top button until the page is wide enough for both */
+@media (max-width: 1320px) { footer > div { padding-right: 5.5rem !important; } }
+@media (max-width: 639px) { footer > div { padding-left: 5.5rem !important; } }
