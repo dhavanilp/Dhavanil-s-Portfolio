@@ -72,7 +72,7 @@
     $$('.project-card').forEach(card => card.addEventListener('click', e => { if (!e.target.closest('a')) $('a', card).click(); }));
 
     // ---- Cards tilt towards the cursor. Wide cards turn less, so their edges move about the same distance ----
-    if (mouse && !calm) $$('.project-card, .skill-card, #experience .group > div').forEach(card => {
+    if (mouse && !calm) $$('#about > .grid > div:first-child, #about .grid .grid > div, .skill-card, #experience .group > div, .project-card').forEach(card => {
         card.classList.add('tilt');
         card.addEventListener('pointermove', e => {
             if (off('tilt')) return;

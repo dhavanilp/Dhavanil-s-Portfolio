@@ -77,15 +77,15 @@
 #spotlight.on { opacity: .45; }
 html:not(.dark) #spotlight.on { opacity: .5; }
 
-/* Tilting cards: projects, skills and experience */
+/* Tilting cards: about, skills, experience and projects */
 .project-card { cursor: pointer; }
 .tilt { position: relative; }
 .tilt::after {
     content: ""; position: absolute; inset: 0; border-radius: inherit; z-index: 20; pointer-events: none; opacity: 0; transition: opacity .25s;
     background: radial-gradient(260px circle at var(--gx, 50%) var(--gy, 0%), rgba(103, 232, 249, .16), transparent 70%);
 }
-.skill-card { transition: transform .3s ease, border-color .3s, box-shadow .3s; }
-.skill-card:hover { border-color: rgba(6, 182, 212, .45); }
+.skill-card, #about .tilt { transition: transform .3s ease, border-color .3s, box-shadow .3s; }
+.skill-card:hover, #about .tilt:hover { border-color: rgba(6, 182, 212, .45); }
 .tilt.tilting { transition: transform .1s ease-out, border-color .3s, box-shadow .3s; box-shadow: 0 26px 48px -24px rgba(6, 182, 212, .5); }
 .tilt.tilting::after { opacity: 1; }
 .project-card img { transition: scale .5s ease; }
