@@ -68,16 +68,19 @@
     });
     document.addEventListener('pointerdown', e => menus.forEach(m => { if (!m.contains(e.target)) setMenu(m, false); }));
 
-    // ---- Project cards: click anywhere, tilt towards the cursor ----
-    $$('.project-card').forEach(card => {
-        card.addEventListener('click', e => { if (!e.target.closest('a')) $('a', card).click(); });
-        if (!mouse || calm) return;
+    // ---- Project cards open from anywhere on the card ----
+    $$('.project-card').forEach(card => card.addEventListener('click', e => { if (!e.target.closest('a')) $('a', card).click(); }));
+
+    // ---- Cards tilt towards the cursor. Wide cards turn less, so their edges move about the same distance ----
+    if (mouse && !calm) $$('.project-card, .skill-card, #experience .group > div').forEach(card => {
+        card.classList.add('tilt');
         card.addEventListener('pointermove', e => {
             if (off('tilt')) return;
             const r = card.getBoundingClientRect();
             const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+            const turn = 7 * Math.min(1, 360 / card.offsetWidth);
             card.classList.add('tilting');
-            card.style.transform = `perspective(900px) rotateX(${(0.5 - y) * 7}deg) rotateY(${(x - 0.5) * 7}deg) translateY(-4px)`;
+            card.style.transform = `perspective(900px) rotateX(${(0.5 - y) * turn}deg) rotateY(${(x - 0.5) * turn}deg) translateY(-4px)`;
             card.style.setProperty('--gx', x * 100 + '%');
             card.style.setProperty('--gy', y * 100 + '%');
         });
@@ -98,7 +101,7 @@
             body.style.translate = near ? `${clamp((px - r.left - r.width / 2) * 0.22)}px ${clamp((py - r.top - r.height / 2) * 0.32)}px` : '';
             // The light moves, and the pattern shifts back by the same amount, so the board stays put
             spot.style.transform = `translate(${px}px, ${py}px)`;
-            spot.style.backgroundPosition = `${-px}px ${-py}px`;
+            spot.style.backgroundPosition = `${260 - px}px ${260 - py}px`;
             spot.classList.toggle('on', !off('spotlight'));
         };
         addEventListener('pointermove', e => {

@@ -62,27 +62,35 @@
 .cta-main svg { transition: translate .25s ease; }
 .cta-main:hover svg { translate: 0 4px; }
 
-/* Cursor spotlight: uncovers a circuit board under the page */
+/* Circuit board under the page: always faintly there, brighter under the cursor.
+   Two layers: gold and cyan traces only meet at vias. */
+#board, #spotlight {
+    background-size: 512px 512px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='512' height='512' fill='none' stroke-width='2'%3E%3Cpath stroke='%2306b6d4' d='M96 0v150l-30 30v210l30 30v92M286 246v94l40 40M230 390v122M230 0v144M420 0v120l-56 56M420 512v-96M480 232v280M480 0v140'/%3E%3Cpath stroke='%23e0ad2b' d='M0 64h96l48 48h112l48-48h208M0 320h64l64 64h96M336 384h48l64-64h64M0 448h160l32 32h128l32-32h160M46 200h114l40 40h80M366 180h74l36 36'/%3E%3Cg stroke='%23f2c14e' stroke-width='3'%3E%3Ccircle cx='230' cy='384' r='6'/%3E%3Ccircle cx='330' cy='384' r='6'/%3E%3Ccircle cx='40' cy='200' r='6'/%3E%3Ccircle cx='286' cy='240' r='6'/%3E%3Ccircle cx='360' cy='180' r='6'/%3E%3Ccircle cx='480' cy='226' r='6'/%3E%3Ccircle cx='230' cy='150' r='6'/%3E%3Ccircle cx='420' cy='410' r='6'/%3E%3Ccircle cx='480' cy='146' r='6'/%3E%3C/g%3E%3C/svg%3E");
+}
+#board { position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: .13; }
+html:not(.dark) #board { opacity: .16; }
+.no-board #board { display: none; }
 #spotlight {
     position: fixed; left: -260px; top: -260px; width: 520px; height: 520px; z-index: 0;
     pointer-events: none; opacity: 0; transition: opacity .35s; will-change: transform;
-    background-size: 256px 256px;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256' fill='none' stroke='%2306b6d4' stroke-width='2'%3E%3Cpath d='M0 32h72l32 32h152M0 96h40l32 32v64l32 32h48M128 0v32l32 32M256 160h-56l-32-32h-40M200 256v-40l-32-32M0 224h40M256 224h-24l-16-16M96 256v-24'/%3E%3Cg stroke='%2310b981' fill='none'%3E%3Ccircle cx='152' cy='224' r='6'/%3E%3Ccircle cx='128' cy='128' r='6'/%3E%3Ccircle cx='40' cy='224' r='6'/%3E%3Ccircle cx='168' cy='184' r='6'/%3E%3Ccircle cx='216' cy='208' r='6'/%3E%3Ccircle cx='96' cy='232' r='6'/%3E%3C/g%3E%3C/svg%3E");
     -webkit-mask-image: radial-gradient(circle, #000 0, rgba(0, 0, 0, .55) 35%, transparent 68%);
     mask-image: radial-gradient(circle, #000 0, rgba(0, 0, 0, .55) 35%, transparent 68%);
 }
-#spotlight.on { opacity: .42; }
-html:not(.dark) #spotlight.on { opacity: .3; }
+#spotlight.on { opacity: .45; }
+html:not(.dark) #spotlight.on { opacity: .5; }
 
-/* Tilting project cards */
+/* Tilting cards: projects, skills and experience */
 .project-card { cursor: pointer; }
-.project-card::after {
-    content: ""; position: absolute; inset: 0; z-index: 20; pointer-events: none; opacity: 0; transition: opacity .25s;
+.tilt { position: relative; }
+.tilt::after {
+    content: ""; position: absolute; inset: 0; border-radius: inherit; z-index: 20; pointer-events: none; opacity: 0; transition: opacity .25s;
     background: radial-gradient(260px circle at var(--gx, 50%) var(--gy, 0%), rgba(103, 232, 249, .16), transparent 70%);
 }
-.project-card { position: relative; }
-.project-card.tilting { transition: transform .1s ease-out, border-color .3s, box-shadow .3s; box-shadow: 0 26px 48px -24px rgba(6, 182, 212, .5); }
-.project-card.tilting::after { opacity: 1; }
+.skill-card { transition: transform .3s ease, border-color .3s, box-shadow .3s; }
+.skill-card:hover { border-color: rgba(6, 182, 212, .45); }
+.tilt.tilting { transition: transform .1s ease-out, border-color .3s, box-shadow .3s; box-shadow: 0 26px 48px -24px rgba(6, 182, 212, .5); }
+.tilt.tilting::after { opacity: 1; }
 .project-card img { transition: scale .5s ease; }
 .project-card:hover img { scale: 1.04; }
 .project-card:hover a svg { translate: 4px 0; }
@@ -124,4 +132,4 @@ html:not(.dark) #spotlight.on { opacity: .3; }
 .cpu-btn.primary:hover { background: #22d3ee; }
 
 @media (max-width: 360px) { .cpu-blocks div { font-size: 9px; } }
-@media print { .reveal { opacity: 1; translate: none; } #to-top, #spotlight { display: none; } }
+@media print { .reveal { opacity: 1; translate: none; } #to-top, #spotlight, #board { display: none; } }
