@@ -53,7 +53,7 @@
 
 :is(a, button, summary, input, textarea):focus-visible { outline: 2px solid #06b6d4; outline-offset: 3px; }
 
-/* Magnetic main button */
+/* Magnetic buttons: View Projects and Send Message */
 .magnet { display: inline-block; }
 .magnet-body { display: inline-block; transition: translate .55s cubic-bezier(.2, 1.7, .4, 1); }
 .magnet.pulling .magnet-body { transition: translate .12s ease-out; }

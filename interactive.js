@@ -87,18 +87,25 @@
         card.addEventListener('pointerleave', () => { card.classList.remove('tilting'); card.style.transform = ''; });
     });
 
-    // ---- Magnetic button and cursor spotlight ----
+    // ---- Magnetic buttons and cursor spotlight ----
     if (mouse && !calm) {
-        const magnet = $('.magnet'), body = $('.magnet-body'), spot = $('#spotlight');
-        const reach = 80, limit = 16;
-        const clamp = v => Math.max(-limit, Math.min(limit, v));
+        // Each button can set how close the cursor must be, and how far it may move
+        const magnets = $$('.magnet').map(el => ({
+            el, body: $('.magnet-body', el), button: $('a, button', el),
+            reach: +el.dataset.reach || 80, limit: +el.dataset.limit || 16
+        }));
+        const spot = $('#spotlight');
         let px = 0, py = 0, waiting = false;
+        const pull = ({ el, body, button, reach, limit }) => {
+            const r = el.getBoundingClientRect();
+            const near = !button.disabled && px > r.left - reach && px < r.right + reach && py > r.top - reach && py < r.bottom + reach;
+            const clamp = v => Math.max(-limit, Math.min(limit, v));
+            el.classList.toggle('pulling', near);
+            body.style.translate = near ? `${clamp((px - r.left - r.width / 2) * 0.22)}px ${clamp((py - r.top - r.height / 2) * 0.32)}px` : '';
+        };
         const draw = () => {
             waiting = false;
-            const r = magnet.getBoundingClientRect();
-            const near = px > r.left - reach && px < r.right + reach && py > r.top - reach && py < r.bottom + reach;
-            magnet.classList.toggle('pulling', near);
-            body.style.translate = near ? `${clamp((px - r.left - r.width / 2) * 0.22)}px ${clamp((py - r.top - r.height / 2) * 0.32)}px` : '';
+            magnets.forEach(pull);
             // The light moves, and the pattern shifts back by the same amount, so the board stays put
             spot.style.transform = `translate(${px}px, ${py}px)`;
             spot.style.backgroundPosition = `${260 - px}px ${260 - py}px`;
@@ -109,7 +116,8 @@
             if (!waiting) { waiting = true; requestAnimationFrame(draw); }
         }, { passive: true });
         document.documentElement.addEventListener('pointerleave', () => {
-            spot.classList.remove('on'); magnet.classList.remove('pulling'); body.style.translate = '';
+            spot.classList.remove('on');
+            magnets.forEach(({ el, body }) => { el.classList.remove('pulling'); body.style.translate = ''; });
         });
     }
 
