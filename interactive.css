@@ -1,0 +1,127 @@
+/* Interactive layer: nav, dropdowns, spotlight, tilt, reveal, CPU demo */
+
+/* Frosted nav. The blur sits on a pseudo-element so the dropdowns can blur the page too. */
+.site-header::before {
+    content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+    background: rgba(248, 250, 252, 0.35);
+    -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+    border-bottom: 1px solid transparent;
+    transition: background-color .3s, border-color .3s, box-shadow .3s;
+}
+.dark .site-header::before { background: rgba(9, 13, 22, 0.3); }
+.site-header.scrolled::before {
+    background: rgba(248, 250, 252, 0.68);
+    -webkit-backdrop-filter: blur(18px) saturate(170%); backdrop-filter: blur(18px) saturate(170%);
+    border-color: rgba(148, 163, 184, 0.35);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), 0 8px 24px -16px rgba(15, 23, 42, 0.35);
+}
+.dark .site-header.scrolled::before {
+    background: rgba(13, 19, 32, 0.6);
+    border-color: rgba(148, 163, 184, 0.16);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 12px 32px -18px #000;
+}
+
+/* Current section in the nav */
+.nav-link[aria-current="true"] { color: #0e7490; }
+.dark .nav-link[aria-current="true"] { color: #22d3ee; }
+.nav-link span { background: linear-gradient(currentColor, currentColor) 0 100% / 0 2px no-repeat; padding-bottom: 3px; transition: background-size .25s ease; }
+.nav-link:hover span, .nav-link[aria-current="true"] span { background-size: 100% 2px; }
+
+/* Dropdown menus */
+.menu { position: relative; display: flex; align-items: center; }
+.menu-toggle { padding: .5rem .35rem; margin-left: -.6rem; border-radius: .5rem; }
+.menu-toggle svg { transition: transform .2s ease; }
+.menu.open .menu-toggle svg { transform: rotate(180deg); }
+.menu-panel {
+    position: absolute; top: 100%; right: 0; padding-top: .75rem;
+    visibility: hidden; opacity: 0; translate: 0 -6px;
+    transition: opacity .16s ease, translate .16s ease, visibility 0s .16s;
+}
+.menu.open .menu-panel { visibility: visible; opacity: 1; translate: none; transition-delay: 0s; }
+.menu-card {
+    padding: .5rem; border-radius: .9rem; border: 1px solid rgba(148, 163, 184, .3);
+    background: rgba(255, 255, 255, .86);
+    -webkit-backdrop-filter: blur(20px) saturate(170%); backdrop-filter: blur(20px) saturate(170%);
+    box-shadow: 0 24px 48px -20px rgba(2, 6, 23, .45);
+}
+.dark .menu-card { background: rgba(13, 19, 32, .86); border-color: rgba(148, 163, 184, .18); }
+.menu-item { display: flex; width: 100%; align-items: center; gap: .7rem; padding: .55rem .65rem; border-radius: .55rem; text-align: left; transition: background-color .15s, color .15s; }
+.menu-item:hover, .menu-item:focus-visible { background: rgba(6, 182, 212, .13); color: #0e7490; }
+.dark .menu-item:hover, .dark .menu-item:focus-visible { color: #67e8f9; }
+.menu-item svg { width: 1rem; height: 1rem; flex: none; color: #0891b2; }
+.dark .menu-item svg { color: #22d3ee; }
+
+:is(a, button, summary, input, textarea):focus-visible { outline: 2px solid #06b6d4; outline-offset: 3px; }
+
+/* Magnetic main button */
+.magnet { display: inline-block; }
+.magnet-body { display: inline-block; transition: translate .55s cubic-bezier(.2, 1.7, .4, 1); }
+.magnet.pulling .magnet-body { transition: translate .12s ease-out; }
+.cta-main { box-shadow: 0 0 0 5px rgba(6, 182, 212, .14), 0 18px 40px -12px rgba(6, 182, 212, .6); }
+.cta-main:hover { box-shadow: 0 0 0 7px rgba(6, 182, 212, .2), 0 22px 48px -12px rgba(6, 182, 212, .75); }
+.cta-main svg { transition: translate .25s ease; }
+.cta-main:hover svg { translate: 0 4px; }
+
+/* Cursor spotlight: uncovers a circuit board under the page */
+#spotlight {
+    position: fixed; left: -260px; top: -260px; width: 520px; height: 520px; z-index: 0;
+    pointer-events: none; opacity: 0; transition: opacity .35s; will-change: transform;
+    background-size: 256px 256px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256' fill='none' stroke='%2306b6d4' stroke-width='2'%3E%3Cpath d='M0 32h72l32 32h152M0 96h40l32 32v64l32 32h48M128 0v32l32 32M256 160h-56l-32-32h-40M200 256v-40l-32-32M0 224h40M256 224h-24l-16-16M96 256v-24'/%3E%3Cg stroke='%2310b981' fill='none'%3E%3Ccircle cx='152' cy='224' r='6'/%3E%3Ccircle cx='128' cy='128' r='6'/%3E%3Ccircle cx='40' cy='224' r='6'/%3E%3Ccircle cx='168' cy='184' r='6'/%3E%3Ccircle cx='216' cy='208' r='6'/%3E%3Ccircle cx='96' cy='232' r='6'/%3E%3C/g%3E%3C/svg%3E");
+    -webkit-mask-image: radial-gradient(circle, #000 0, rgba(0, 0, 0, .55) 35%, transparent 68%);
+    mask-image: radial-gradient(circle, #000 0, rgba(0, 0, 0, .55) 35%, transparent 68%);
+}
+#spotlight.on { opacity: .42; }
+html:not(.dark) #spotlight.on { opacity: .3; }
+
+/* Tilting project cards */
+.project-card { cursor: pointer; }
+.project-card::after {
+    content: ""; position: absolute; inset: 0; z-index: 20; pointer-events: none; opacity: 0; transition: opacity .25s;
+    background: radial-gradient(260px circle at var(--gx, 50%) var(--gy, 0%), rgba(103, 232, 249, .16), transparent 70%);
+}
+.project-card { position: relative; }
+.project-card.tilting { transition: transform .1s ease-out, border-color .3s, box-shadow .3s; box-shadow: 0 26px 48px -24px rgba(6, 182, 212, .5); }
+.project-card.tilting::after { opacity: 1; }
+.project-card img { transition: scale .5s ease; }
+.project-card:hover img { scale: 1.04; }
+.project-card:hover a svg { translate: 4px 0; }
+.project-card a svg { transition: translate .2s ease; }
+
+/* Skill tags */
+.skill-card span.font-mono { transition: border-color .15s, color .15s, background-color .15s; }
+.skill-card .flex-wrap > span:hover { border-color: #06b6d4; color: #0e7490; background: rgba(6, 182, 212, .1); }
+.dark .skill-card .flex-wrap > span:hover { color: #67e8f9; }
+
+/* Reveal once on scroll */
+.reveal { opacity: 0; translate: 0 18px; }
+.reveal.in { opacity: 1; translate: none; transition: opacity .55s ease, translate .55s cubic-bezier(.2, .8, .3, 1); }
+
+/* Back to top, with a ring that shows how far down the page you are */
+#to-top {
+    position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 30; width: 48px; height: 48px; border-radius: 50%;
+    display: grid; place-items: center; color: #0e7490; background: rgba(255, 255, 255, .8);
+    -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+    visibility: hidden; opacity: 0; translate: 0 10px; transition: opacity .2s, translate .2s, visibility 0s .2s;
+}
+.dark #to-top { color: #67e8f9; background: rgba(13, 19, 32, .8); }
+#to-top.show { visibility: visible; opacity: 1; translate: none; transition-delay: 0s; }
+#to-top .scroll-ring { position: absolute; inset: 0; rotate: -90deg; fill: none; stroke-width: 2.5; }
+#to-top .scroll-ring circle:first-child { stroke: rgba(148, 163, 184, .3); }
+#to-top .scroll-ring circle:last-child { stroke: #06b6d4; stroke-dasharray: 100; stroke-dashoffset: calc(100 - var(--p, 0)); }
+#to-top .arrow { width: 18px; height: 18px; transition: translate .2s; }
+#to-top:hover .arrow { translate: 0 -3px; }
+#toast { bottom: 5.25rem; }
+
+/* CPU demo */
+.cpu-blocks { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+.cpu-blocks div { padding: 11px 0; border-radius: 8px; border: 1px solid #334155; background: #020617; color: #94a3b8; text-align: center; font-size: 10px; letter-spacing: -.01em; transition: background-color .12s, border-color .12s, color .12s; }
+.cpu-blocks div.on { background: rgba(6, 182, 212, .2); border-color: #22d3ee; color: #fff; }
+.cpu-btn { min-height: 38px; padding: 0 .8rem; border-radius: 8px; border: 1px solid #334155; color: #e2e8f0; font-size: 12px; transition: border-color .15s, background-color .15s; }
+.cpu-btn:hover { border-color: #22d3ee; background: rgba(6, 182, 212, .1); }
+.cpu-btn:active { translate: 0 1px; }
+.cpu-btn.primary { background: #06b6d4; border-color: #06b6d4; color: #020617; font-weight: 600; min-width: 74px; }
+.cpu-btn.primary:hover { background: #22d3ee; }
+
+@media (max-width: 360px) { .cpu-blocks div { font-size: 9px; } }
+@media print { .reveal { opacity: 1; translate: none; } #to-top, #spotlight { display: none; } }

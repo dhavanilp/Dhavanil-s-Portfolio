@@ -60,7 +60,7 @@
         }
 
         /* Sticky header offset for in-page links */
-        section[id] { scroll-margin-top: 4.5rem; }
+        section[id] { scroll-margin-top: 4rem; }
 
         /* Project detail dialogs */
         dialog.project-dialog { margin: auto; width: min(60rem, calc(100vw - 1.5rem)); max-height: 88vh; }
@@ -160,6 +160,7 @@
             background: #334155;
         }
     </style>
+    <link rel="stylesheet" href="interactive.css">
 </head>
 <body class="bg-slate-50 text-slate-900 dark:bg-obsidian dark:text-slate-100 font-sans antialiased selection:bg-cyan-500 selection:text-white transition-colors duration-300 relative overflow-x-hidden">
 
@@ -168,29 +169,57 @@
     <div class="fixed top-[-10%] left-[-10%] w-96 h-96 rounded-full bg-cyan-500 glow-blob z-0"></div>
     <div class="fixed bottom-[-10%] right-[-10%] w-96 h-96 rounded-full bg-emerald-500 glow-blob z-0"></div>
 
+    <div id="spotlight" aria-hidden="true"></div>
+
     <!-- 1. STICKY MINIMALIST NAVBAR -->
-    <header class="sticky top-0 z-40 backdrop-blur-md bg-white/80 dark:bg-obsidian/80 border-b border-slate-200/80 dark:border-slate-800/80 transition-colors">
+    <header class="site-header sticky top-0 z-40">
         <nav class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
             <!-- Brand / Logo -->
-            <a href="#" class="flex items-center gap-3 group focus:outline-none">
+            <a href="#hero" class="brand flex items-center gap-3 group rounded-lg">
                 <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-cyan-500 to-emerald-500 p-[1px] shadow-sm">
                     <div class="w-full h-full bg-white dark:bg-slate-950 rounded-[7px] flex items-center justify-center font-mono font-bold text-sm tracking-tighter text-slate-900 dark:text-white group-hover:bg-transparent group-hover:text-white transition-colors">
                         DP
                     </div>
                 </div>
                 <div class="flex flex-col">
-                    <span class="font-bold text-sm tracking-tight text-slate-900 dark:text-white">Dhavanil Patel</span>
-                    <span class="text-[10px] font-mono text-slate-500 dark:text-slate-400">Computer Engineering // Hardware</span>
+                    <span class="font-bold text-sm tracking-tight whitespace-nowrap text-slate-900 dark:text-white">Dhavanil Patel</span>
+                    <span class="md:hidden lg:inline text-[10px] font-mono text-slate-500 dark:text-slate-400">Computer Engineering // Hardware</span>
                 </div>
             </a>
 
             <!-- Desktop Navigation Links -->
-            <div class="hidden md:flex items-center gap-1 lg:gap-2 text-sm font-medium text-slate-600 dark:text-slate-300">
-                <a href="#about" class="btn-glow btn-glow-subtle px-3 py-1.5 rounded-lg hover:text-cyan-500 dark:hover:text-cyan-400 hover:bg-slate-100 dark:hover:bg-slate-800/60"><span>01. About</span></a>
-                <a href="#skills" class="btn-glow btn-glow-subtle px-3 py-1.5 rounded-lg hover:text-cyan-500 dark:hover:text-cyan-400 hover:bg-slate-100 dark:hover:bg-slate-800/60"><span>02. Skills</span></a>
-                <a href="#experience" class="btn-glow btn-glow-subtle px-3 py-1.5 rounded-lg hover:text-cyan-500 dark:hover:text-cyan-400 hover:bg-slate-100 dark:hover:bg-slate-800/60"><span>03. Experience</span></a>
-                <a href="#projects" class="btn-glow btn-glow-subtle px-3 py-1.5 rounded-lg hover:text-cyan-500 dark:hover:text-cyan-400 hover:bg-slate-100 dark:hover:bg-slate-800/60"><span>04. Projects</span></a>
-                <a href="#contact" class="btn-glow btn-glow-subtle px-3 py-1.5 rounded-lg hover:text-cyan-500 dark:hover:text-cyan-400 hover:bg-slate-100 dark:hover:bg-slate-800/60"><span>05. Contact</span></a>
+            <div class="hidden md:flex items-center lg:gap-2 text-sm font-medium text-slate-600 dark:text-slate-300">
+                <a href="#about" class="nav-link px-3 py-1.5 rounded-lg hover:text-cyan-700 dark:hover:text-cyan-400 transition-colors"><span>About</span></a>
+                <a href="#skills" class="nav-link px-3 py-1.5 rounded-lg hover:text-cyan-700 dark:hover:text-cyan-400 transition-colors"><span>Skills</span></a>
+                <a href="#experience" class="nav-link px-3 py-1.5 rounded-lg hover:text-cyan-700 dark:hover:text-cyan-400 transition-colors"><span>Experience</span></a>
+                <div class="menu">
+                <a href="#projects" class="nav-link px-3 py-1.5 rounded-lg hover:text-cyan-700 dark:hover:text-cyan-400 transition-colors"><span>Projects</span></a>
+                    <button type="button" class="menu-toggle" aria-expanded="false" aria-label="Projects menu"><i data-lucide="chevron-down" class="w-3.5 h-3.5"></i></button>
+                    <div class="menu-panel" style="width:19rem">
+                        <div class="menu-card">
+                            <a href="#project-riscv-cpu" class="menu-item"><i data-lucide="cpu"></i><span>RISC-V CPU in VHDL</span></a>
+                            <a href="#project-serial-datapath" class="menu-item"><i data-lucide="binary"></i><span>45 nm CMOS Serial Datapath</span></a>
+                            <a href="#project-audio-amplifier" class="menu-item"><i data-lucide="audio-waveform"></i><span>Two-Stage BJT Audio Amplifier</span></a>
+                            <a href="#project-power-supply" class="menu-item"><i data-lucide="zap"></i><span>±10 V Dual-Rail Power Supply</span></a>
+                            <a href="#project-door-lock" class="menu-item"><i data-lucide="lock"></i><span>Automatic Door Lock PCB</span></a>
+                            <a href="#project-ldo-board" class="menu-item"><i data-lucide="circuit-board"></i><span>5 V to 3.3 V LDO Regulator Board</span></a>
+                            <a href="#project-pi-calculator" class="menu-item"><i data-lucide="calculator"></i><span>Raspberry Pi Calculator</span></a>
+                            <a href="#project-soapbox-cart" class="menu-item"><i data-lucide="wrench"></i><span>Red Bull Soapbox Race Cart</span></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="menu">
+                <a href="#contact" class="nav-link px-3 py-1.5 rounded-lg hover:text-cyan-700 dark:hover:text-cyan-400 transition-colors"><span>Contact</span></a>
+                    <button type="button" class="menu-toggle" aria-expanded="false" aria-label="Contact menu"><i data-lucide="chevron-down" class="w-3.5 h-3.5"></i></button>
+                    <div class="menu-panel" style="width:15rem">
+                        <div class="menu-card">
+                            <a href="#contact" class="menu-item"><i data-lucide="send"></i><span>Send a message</span></a>
+                            <button type="button" onclick="copyEmail()" class="menu-item"><i data-lucide="copy"></i><span>Copy email address</span></button>
+                            <a href="https://www.linkedin.com/in/dhavanil-patel-a604a6277" target="_blank" rel="noopener noreferrer" class="menu-item"><i data-lucide="linkedin"></i><span>LinkedIn</span></a>
+                            <a href="https://github.com/dhavanilp" target="_blank" rel="noopener noreferrer" class="menu-item"><i data-lucide="github"></i><span>GitHub</span></a>
+                        </div>
+                    </div>
+                </div>
             </div>
 
             <!-- Right Actions: Theme Toggle & Resume Button -->
@@ -218,12 +247,23 @@
         </nav>
 
         <!-- Mobile Menu Dropdown -->
-        <div id="mobile-menu" class="hidden md:hidden border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 px-4 pt-2 pb-4 space-y-2 text-sm">
-            <a href="#about" class="btn-glow btn-glow-subtle mobile-link block px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 font-mono text-xs"><span>01. About</span></a>
-            <a href="#skills" class="btn-glow btn-glow-subtle mobile-link block px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 font-mono text-xs"><span>02. Skills</span></a>
-            <a href="#experience" class="btn-glow btn-glow-subtle mobile-link block px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 font-mono text-xs"><span>03. Experience</span></a>
-            <a href="#projects" class="btn-glow btn-glow-subtle mobile-link block px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 font-mono text-xs"><span>04. Projects</span></a>
-            <a href="#contact" class="btn-glow btn-glow-subtle mobile-link block px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 font-mono text-xs"><span>05. Contact</span></a>
+        <div id="mobile-menu" class="hidden md:hidden border-b border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-950/95 px-4 max-h-[calc(100dvh-4rem)] overflow-y-auto pt-2 pb-4 space-y-2 text-sm">
+            <a href="#about" class="btn-glow btn-glow-subtle mobile-link block px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 font-mono text-xs"><span>About</span></a>
+            <a href="#skills" class="btn-glow btn-glow-subtle mobile-link block px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 font-mono text-xs"><span>Skills</span></a>
+            <a href="#experience" class="btn-glow btn-glow-subtle mobile-link block px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 font-mono text-xs"><span>Experience</span></a>
+            <a href="#projects" class="btn-glow btn-glow-subtle mobile-link block px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 font-mono text-xs"><span>Projects</span></a>
+            <details class="px-3">
+                <summary class="py-1.5 text-xs text-slate-500 dark:text-slate-400 cursor-pointer">Jump to a project</summary>
+                <a href="#project-riscv-cpu" class="mobile-link menu-item text-xs"><i data-lucide="cpu"></i><span>RISC-V CPU in VHDL</span></a>
+                <a href="#project-serial-datapath" class="mobile-link menu-item text-xs"><i data-lucide="binary"></i><span>45 nm CMOS Serial Datapath</span></a>
+                <a href="#project-audio-amplifier" class="mobile-link menu-item text-xs"><i data-lucide="audio-waveform"></i><span>Two-Stage BJT Audio Amplifier</span></a>
+                <a href="#project-power-supply" class="mobile-link menu-item text-xs"><i data-lucide="zap"></i><span>±10 V Dual-Rail Power Supply</span></a>
+                <a href="#project-door-lock" class="mobile-link menu-item text-xs"><i data-lucide="lock"></i><span>Automatic Door Lock PCB</span></a>
+                <a href="#project-ldo-board" class="mobile-link menu-item text-xs"><i data-lucide="circuit-board"></i><span>5 V to 3.3 V LDO Regulator Board</span></a>
+                <a href="#project-pi-calculator" class="mobile-link menu-item text-xs"><i data-lucide="calculator"></i><span>Raspberry Pi Calculator</span></a>
+                <a href="#project-soapbox-cart" class="mobile-link menu-item text-xs"><i data-lucide="wrench"></i><span>Red Bull Soapbox Race Cart</span></a>
+            </details>
+            <a href="#contact" class="btn-glow btn-glow-subtle mobile-link block px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 font-mono text-xs"><span>Contact</span></a>
             <div class="pt-2 border-t border-slate-200 dark:border-slate-800">
                 <a href="Dhavanil_Patel_Resume.pdf" target="_blank" rel="noopener" class="btn-glow w-full py-2 rounded-lg font-mono text-xs bg-cyan-500/10 text-cyan-500 border border-cyan-500/30 flex items-center justify-center gap-2">
                     <i data-lucide="file-text" class="w-3.5 h-3.5"></i>
@@ -270,17 +310,16 @@
                     </p>
 
                     <!-- Primary CTAs & Social Bar -->
-                    <div class="flex flex-wrap items-center gap-4 pt-2">
-                        <a href="#projects" class="btn-glow btn-glow-solid inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-medium text-sm bg-cyan-500 hover:bg-cyan-400 text-slate-950 shadow-lg shadow-cyan-500/20">
-                            <span>View Projects</span>
-                            <i data-lucide="arrow-down-right" class="w-4 h-4"></i>
-                        </a>
-                        <a href="#contact" class="btn-glow inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-medium text-sm bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-800">
+                    <div class="flex flex-wrap items-center gap-x-5 gap-y-6 pt-4">
+                        <span class="magnet"><span class="magnet-body">
+                            <a href="#projects" class="cta-main btn-glow btn-glow-solid inline-flex items-center gap-3 px-8 py-4 rounded-2xl font-bold text-lg bg-cyan-500 hover:bg-cyan-400 text-slate-950">
+                                <span>View Projects</span>
+                                <i data-lucide="arrow-down" class="w-5 h-5"></i>
+                            </a>
+                        </span></span>
+                        <a href="#contact" class="btn-glow inline-flex items-center gap-2 px-5 py-3.5 rounded-xl font-medium bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-800">
                             <span>Get in Touch</span>
                         </a>
-
-                        <!-- Divider -->
-                        <div class="h-6 w-[1px] bg-slate-200 dark:bg-slate-800 hidden sm:block mx-1"></div>
 
                         <!-- Quick Social Icons -->
                         <div class="flex items-center gap-2">
@@ -316,18 +355,18 @@
 
                         <!-- Mode Switcher Tabs inside visual -->
                         <div class="grid grid-cols-2 border-b border-slate-800 bg-slate-950/50 font-mono text-xs">
-                            <button onclick="switchHeroTab('terminal')" id="tab-terminal" class="btn-glow btn-glow-subtle py-2 px-3 text-cyan-400 border-b-2 border-cyan-400 bg-slate-900/60 flex items-center justify-center gap-1.5">
+                            <button onclick="switchHeroTab('block')" id="tab-block" class="btn-glow btn-glow-subtle py-2 px-3 text-cyan-400 border-b-2 border-cyan-400 bg-slate-900/60 flex items-center justify-center gap-1.5">
+                                <i data-lucide="cpu" class="w-3.5 h-3.5"></i>
+                                <span>Run my CPU</span>
+                            </button>
+                            <button onclick="switchHeroTab('terminal')" id="tab-terminal" class="btn-glow btn-glow-subtle py-2 px-3 text-slate-400 hover:text-slate-200 border-b-2 border-transparent flex items-center justify-center gap-1.5">
                                 <i data-lucide="terminal" class="w-3.5 h-3.5"></i>
                                 <span>Profile</span>
-                            </button>
-                            <button onclick="switchHeroTab('block')" id="tab-block" class="btn-glow btn-glow-subtle py-2 px-3 text-slate-400 hover:text-slate-200 border-b-2 border-transparent flex items-center justify-center gap-1.5">
-                                <i data-lucide="circuit-board" class="w-3.5 h-3.5"></i>
-                                <span>Latest Build</span>
                             </button>
                         </div>
 
                         <!-- View 1: Terminal Output -->
-                        <div id="hero-view-terminal" class="p-5 font-mono text-xs space-y-2.5 leading-relaxed">
+                        <div id="hero-view-terminal" class="hidden p-5 font-mono text-xs space-y-2.5 leading-relaxed">
                             <div class="text-slate-400">$ <span class="text-emerald-400">./probe_engineer</span> --target dhavanil_patel</div>
                             <div class="pl-3 border-l-2 border-slate-800 space-y-1 text-[11px]">
                                 <div><span class="text-cyan-400">[INFO]</span> Discipline: <span class="text-white">Computer Engineering</span></div>
@@ -346,17 +385,32 @@
                             </div>
                         </div>
 
-                        <!-- View 2: block diagram of the ECE 304 datapath -->
-                        <div id="hero-view-block" class="hidden p-5 font-mono text-xs space-y-3">
-                            <div class="text-[11px] text-slate-400">45 nm CMOS two-channel serial datapath</div>
-                            <div class="grid grid-cols-2 gap-2 text-center">
-                                <div class="p-2.5 rounded-lg border bg-slate-950 border-slate-700"><div class="text-[11px] font-semibold text-white">Encoder A</div><div class="text-[10px] text-slate-400">3-bit thermometer in</div></div>
-                                <div class="p-2.5 rounded-lg border bg-slate-950 border-slate-700"><div class="text-[11px] font-semibold text-white">Encoder B</div><div class="text-[10px] text-slate-400">3-bit thermometer in</div></div>
-                                <div class="p-2.5 rounded-lg border bg-cyan-500/10 border-cyan-500/50"><div class="text-[11px] font-semibold text-white">Shift register A</div><div class="text-[10px] text-slate-400">2-bit, parallel load</div></div>
-                                <div class="p-2.5 rounded-lg border bg-cyan-500/10 border-cyan-500/50"><div class="text-[11px] font-semibold text-white">Shift register B</div><div class="text-[10px] text-slate-400">2-bit, parallel load</div></div>
-                                <div class="col-span-2"><div class="p-2.5 rounded-lg border bg-emerald-500/10 border-emerald-500/50"><div class="text-[11px] font-semibold text-white">4:1 multiplexer</div><div class="text-[10px] text-slate-400">channel select, serial out</div></div></div>
+                        <!-- View 2: browser model of the ECE 410 CPU (logic in interactive.js) -->
+                        <div id="hero-view-block" class="p-5 font-mono text-xs space-y-4">
+                            <div class="flex items-baseline justify-between gap-3">
+                                <span data-cpu="asm" class="text-base text-white whitespace-nowrap"></span>
+                                <span data-cpu="state" class="text-emerald-400"></span>
                             </div>
-                            <a href="#project-serial-datapath" class="inline-block text-cyan-400 hover:underline">Read the project</a>
+                            <div class="cpu-blocks" aria-hidden="true">
+                                <div data-block="pc">PC</div><div data-block="mem">Memory</div><div data-block="reg">Registers</div><div data-block="alu">ALU</div><div data-block="mux">Result</div>
+                            </div>
+                            <div class="flex flex-wrap justify-between gap-x-4 gap-y-1 text-slate-400">
+                                <span>PC <span data-cpu="pc" class="text-slate-200"></span></span>
+                                <span>Cycle <span data-cpu="cycle" class="text-slate-200"></span></span>
+                                <span>Wrote <span data-cpu="wrote" class="text-slate-200"></span></span>
+                            </div>
+                            <div class="p-3 rounded-lg bg-slate-950 border border-slate-800">
+                                <div class="text-slate-400">Random number</div>
+                                <div data-cpu="latest" class="text-2xl text-cyan-300 tracking-wider my-1"></div>
+                                <div data-cpu="older" class="text-[11px] text-slate-500 whitespace-pre overflow-hidden"></div>
+                            </div>
+                            <div class="flex flex-wrap gap-2">
+                                <button type="button" data-cpu="run" class="cpu-btn primary">Run</button>
+                                <button type="button" data-cpu="step" class="cpu-btn">Step</button>
+                                <button type="button" data-cpu="next" class="cpu-btn">Next number</button>
+                                <button type="button" data-cpu="reset" class="cpu-btn">Reset</button>
+                            </div>
+                            <p class="font-sans text-slate-400 leading-relaxed">A browser model of the RISC-V CPU from my ECE 410 project, running the same program. Its first numbers match our Vivado simulation. <a href="#project-riscv-cpu" class="text-cyan-400 underline underline-offset-2 hover:text-cyan-300">See the project</a></p>
                         </div>
                     </div>
                 </div>
@@ -992,6 +1046,12 @@
         </div>
     </dialog>
 
+    <!-- BACK TO TOP -->
+    <button type="button" id="to-top" aria-label="Back to top">
+        <svg class="scroll-ring" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" pathLength="100"/><circle cx="24" cy="24" r="22" pathLength="100"/></svg>
+        <i data-lucide="arrow-up" class="arrow"></i>
+    </button>
+
     <!-- CUSTOM TOAST NOTIFICATION BOX (No alert() used) -->
     <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 pointer-events-none transition-all duration-300 max-w-sm bg-slate-900 text-white border border-cyan-500/40 px-4 py-3 rounded-xl shadow-2xl flex items-center gap-3 font-mono text-xs">
         <i data-lucide="info" class="w-4 h-4 text-cyan-400 shrink-0"></i>
@@ -1199,5 +1259,6 @@
         window.addEventListener('hashchange', openProjectFromHash);
         openProjectFromHash();
     </script>
+    <script src="interactive.js"></script>
 </body>
 </html>
